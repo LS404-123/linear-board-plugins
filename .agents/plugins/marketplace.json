@@ -1,0 +1,20 @@
+{
+  "name": "local-linear-board",
+  "interface": {
+    "displayName": "Local Linear Board"
+  },
+  "plugins": [
+    {
+      "name": "linear-board",
+      "source": {
+        "source": "local",
+        "path": "./codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

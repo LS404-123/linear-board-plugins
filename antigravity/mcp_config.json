@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "board": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/dist/server.mjs"],
+      "env": {
+        "LINEAR_API_KEY": "${LINEAR_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "LINEAR_API_KEY",
+          "title": "Linear Personal API Key",
+          "description": "Personal API key from Linear Settings -> Security & access -> Personal API keys (starts with lin_api_).",
+          "link": "https://linear.app/settings/account/security"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "board": {
+      "command": "node",
+      "args": ["./dist/server.mjs"],
+      "cwd": ".",
+      "env_vars": ["LINEAR_API_KEY"]
+    }
+  }
+}

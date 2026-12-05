@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "linear-board",
+  "displayName": "Linear Board",
+  "version": "0.5.1",
+  "description": "Interactive Linear issue board in Antigravity with project switching, filters, and display controls.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open my Linear issue board in the side panel",
+    "Show my assigned Linear issues on the board",
+    "Filter the Linear board for high priority issues"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "linear",
+    "kanban",
+    "issues",
+    "board",
+    "productivity"
+  ]
+}

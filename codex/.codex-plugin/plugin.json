@@ -1,0 +1,14 @@
+{
+  "name": "linear-board",
+  "version": "0.5.1",
+  "description": "Open an interactive Linear issue board in Codex to check, filter, and update issues.",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Linear Board",
+    "category": "Productivity",
+    "shortDescription": "Interactive Linear issue board",
+    "logo": "./assets/logo.svg"
+  }
+}
