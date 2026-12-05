@@ -6,10 +6,10 @@ var __export = (target, all) => {
 };
 
 // src/server.ts
-import { readFileSync, realpathSync } from "node:fs";
-import { constants, generateKeyPairSync, privateDecrypt } from "node:crypto";
+import { readFileSync as readFileSync2, realpathSync } from "node:fs";
+import { constants as constants2, generateKeyPairSync, privateDecrypt } from "node:crypto";
 import fs2 from "node:fs/promises";
-import path2 from "node:path";
+import path3 from "node:path";
 import { fileURLToPath } from "node:url";
 
 // node_modules/zod/v4/classic/external.js
@@ -829,10 +829,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path3) {
-  if (!path3)
+function getElementAtPath(obj, path4) {
+  if (!path4)
     return obj;
-  return path3.reduce((acc, key) => acc?.[key], obj);
+  return path4.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -1172,11 +1172,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path3, issues) {
+function prefixIssues(path4, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path3);
+    iss.path.unshift(path4);
     return iss;
   });
 }
@@ -1638,16 +1638,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path4 = []) => {
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path4, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path4, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -1686,17 +1686,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path4 = []) => {
     var _a3;
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path4, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path4, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -1735,8 +1735,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path3 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path3) {
+  const path4 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path4) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -18874,13 +18874,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path3 = ref.slice(1).split("/").filter(Boolean);
-  if (path3.length === 0) {
+  const path4 = ref.slice(1).split("/").filter(Boolean);
+  if (path4.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path3[0] === defsKey) {
-    const key = path3[1] === void 0 ? void 0 : decodeJSONPointerSegment(path3[1]);
+  if (path4[0] === defsKey) {
+    const key = path4[1] === void 0 ? void 0 : decodeJSONPointerSegment(path4[1]);
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -23365,9 +23365,9 @@ var rev2026Codec = {
     });
     const parsed = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(meta3);
     if (!parsed.success) for (const issue2 of parsed.error.issues) {
-      const path3 = issue2.path.map(String);
-      const key = path3.length > 0 ? path3.join(".") : "_meta";
-      if (path3.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing")) continue;
+      const path4 = issue2.path.map(String);
+      const key = path4.length > 0 ? path4.join(".") : "_meta";
+      if (path4.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing")) continue;
       issues.push({
         key,
         problem: issue2.message
@@ -23694,17 +23694,17 @@ function scanXMcpHeaderDeclarations(inputSchema) {
   const declarations = [];
   const seenLower = /* @__PURE__ */ new Map();
   let numberFault;
-  const visit2 = (node2, path3, reachable) => {
+  const visit2 = (node2, path4, reachable) => {
     if (node2 === null || typeof node2 !== "object") return void 0;
     const schema = node2;
     if (X_MCP_HEADER_KEY in schema) {
-      if (!reachable || path3.length === 0) return `${pathName(path3)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
+      if (!reachable || path4.length === 0) return `${pathName(path4)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
       const raw = schema[X_MCP_HEADER_KEY];
-      if (typeof raw !== "string" || raw.length === 0) return `${pathName(path3)}: x-mcp-header MUST be a non-empty string`;
-      if (!RFC9110_TOKEN.test(raw)) return `${pathName(path3)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
+      if (typeof raw !== "string" || raw.length === 0) return `${pathName(path4)}: x-mcp-header MUST be a non-empty string`;
+      if (!RFC9110_TOKEN.test(raw)) return `${pathName(path4)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
       const type = typeof schema.type === "string" ? schema.type : void 0;
       if (type === void 0 || !PERMITTED_X_MCP_HEADER_TYPES.has(type)) {
-        const fault$1 = `${pathName(path3)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
+        const fault$1 = `${pathName(path4)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
         if (type !== "number") return fault$1;
         numberFault ??= fault$1;
       }
@@ -23713,14 +23713,14 @@ function scanXMcpHeaderDeclarations(inputSchema) {
       if (prior !== void 0) return `x-mcp-header '${raw}' is not case-insensitively unique (also declared as '${prior}')`;
       seenLower.set(lower, raw);
       declarations.push({
-        path: path3,
+        path: path4,
         headerName: raw,
         type
       });
     }
     const properties = schema.properties;
     if (properties !== null && typeof properties === "object") for (const [key, child] of Object.entries(properties)) {
-      const fault$1 = visit2(child, [...path3, key], reachable);
+      const fault$1 = visit2(child, [...path4, key], reachable);
       if (fault$1 !== void 0) return fault$1;
     }
     for (const k of NON_REACHABLE_SUBSCHEMA_KEYWORDS) {
@@ -23728,7 +23728,7 @@ function scanXMcpHeaderDeclarations(inputSchema) {
       if (sub === void 0) continue;
       const branches = Array.isArray(sub) ? sub : sub !== null && typeof sub === "object" && OBJECT_VALUED_SUBSCHEMA_KEYWORDS.has(k) ? Object.values(sub) : [sub];
       for (const branch of branches) {
-        const fault$1 = visit2(branch, [...path3, `<${k}>`], false);
+        const fault$1 = visit2(branch, [...path4, `<${k}>`], false);
         if (fault$1 !== void 0) return fault$1;
       }
     }
@@ -23773,8 +23773,8 @@ var OBJECT_VALUED_SUBSCHEMA_KEYWORDS = /* @__PURE__ */ new Set([
   "$defs",
   "definitions"
 ]);
-function pathName(path3) {
-  return path3.length === 0 ? "<root>" : path3.join(".");
+function pathName(path4) {
+  return path4.length === 0 ? "<root>" : path4.join(".");
 }
 var HEADER_MISMATCH_ERROR_CODE = -32020;
 var INBOUND_VALIDATION_LADDER = [
@@ -24066,7 +24066,7 @@ var PROPERTY_KEYS_BY_TYPE = {
   array: shapeKeys([UntitledMultiSelectEnumSchemaSchema, TitledMultiSelectEnumSchemaSchema])
 };
 var SUPPORTED_STRING_FORMATS = new Set(StringSchemaSchema.shape.format.unwrap().options);
-function walkProperty(node2, path3, vendor, unsupported) {
+function walkProperty(node2, path4, vendor, unsupported) {
   if (!isJsonObject(node2)) return node2;
   const allowedKeys = typeof node2.type === "string" && Object.hasOwn(PROPERTY_KEYS_BY_TYPE, node2.type) ? PROPERTY_KEYS_BY_TYPE[node2.type] : void 0;
   if (allowedKeys === void 0) return node2;
@@ -24074,8 +24074,8 @@ function walkProperty(node2, path3, vendor, unsupported) {
   for (const [key, value] of Object.entries(node2)) if (allowedKeys.has(key) || isAnnotationOnlyJsonSchemaKeyword(key)) pruned[key] = value;
   else if (key === "pattern" && node2.type === "string" && typeof node2.format === "string") {
     if (!SUPPORTED_STRING_FORMATS.has(node2.format)) pruned[key] = value;
-    else if (typeof value !== "string" || !isLibraryFormatPattern(node2.format, value, vendor)) unsupported.push(`${path3}.${key}`);
-  } else unsupported.push(`${path3}.${key}`);
+    else if (typeof value !== "string" || !isLibraryFormatPattern(node2.format, value, vendor)) unsupported.push(`${path4}.${key}`);
+  } else unsupported.push(`${path4}.${key}`);
   return pruned;
 }
 function walkRequestedSchema(converted, vendor) {
@@ -24092,11 +24092,11 @@ function describeUnsupportedProperties(pruned, fallback) {
   const offenders = Object.entries(pruned.properties).filter(([, node2]) => !parseSchema(PrimitiveSchemaDefinitionSchema, node2).success).map(([name]) => `properties.${name}`);
   return offenders.length > 0 ? offenders.join(", ") : fallback;
 }
-function findDroppedConstraintPaths(original, parsed, path3 = "") {
-  if (Array.isArray(original) && Array.isArray(parsed)) return original.flatMap((item, index) => findDroppedConstraintPaths(item, parsed[index], `${path3}[${index}]`));
+function findDroppedConstraintPaths(original, parsed, path4 = "") {
+  if (Array.isArray(original) && Array.isArray(parsed)) return original.flatMap((item, index) => findDroppedConstraintPaths(item, parsed[index], `${path4}[${index}]`));
   if (!isJsonObject(original) || !isJsonObject(parsed)) return [];
   return Object.entries(original).flatMap(([key, value]) => {
-    const childPath = path3 ? `${path3}.${key}` : key;
+    const childPath = path4 ? `${path4}.${key}` : key;
     if (!Object.prototype.hasOwnProperty.call(parsed, key)) return isAnnotationOnlyJsonSchemaKeyword(key) ? [] : [childPath];
     return findDroppedConstraintPaths(value, parsed[key], childPath);
   });
@@ -25781,9 +25781,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       const rhs = this.rhs === void 0 ? "" : ` = ${this.rhs}`;
       return `${varKind} ${this.name}${rhs};` + _n;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       if (!names[this.name.str]) return;
-      if (this.rhs) this.rhs = optimizeExpr(this.rhs, names, constants2);
+      if (this.rhs) this.rhs = optimizeExpr(this.rhs, names, constants3);
       return this;
     }
     get names() {
@@ -25800,9 +25800,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     render({ _n }) {
       return `${this.lhs} = ${this.rhs};` + _n;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       if (this.lhs instanceof code_1.Name && !names[this.lhs.str] && !this.sideEffects) return;
-      this.rhs = optimizeExpr(this.rhs, names, constants2);
+      this.rhs = optimizeExpr(this.rhs, names, constants3);
       return this;
     }
     get names() {
@@ -25861,8 +25861,8 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     optimizeNodes() {
       return `${this.code}` ? this : void 0;
     }
-    optimizeNames(names, constants2) {
-      this.code = optimizeExpr(this.code, names, constants2);
+    optimizeNames(names, constants3) {
+      this.code = optimizeExpr(this.code, names, constants3);
       return this;
     }
     get names() {
@@ -25888,12 +25888,12 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       }
       return nodes.length > 0 ? this : void 0;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       const { nodes } = this;
       let i = nodes.length;
       while (i--) {
         const n = nodes[i];
-        if (n.optimizeNames(names, constants2)) continue;
+        if (n.optimizeNames(names, constants3)) continue;
         subtractNames(names, n.names);
         nodes.splice(i, 1);
       }
@@ -25940,11 +25940,11 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (cond === false || !this.nodes.length) return void 0;
       return this;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       var _a3;
-      this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants2);
-      if (!(super.optimizeNames(names, constants2) || this.else)) return;
-      this.condition = optimizeExpr(this.condition, names, constants2);
+      this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants3);
+      if (!(super.optimizeNames(names, constants3) || this.else)) return;
+      this.condition = optimizeExpr(this.condition, names, constants3);
       return this;
     }
     get names() {
@@ -25966,9 +25966,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     render(opts) {
       return `for(${this.iteration})` + super.render(opts);
     }
-    optimizeNames(names, constants2) {
-      if (!super.optimizeNames(names, constants2)) return;
-      this.iteration = optimizeExpr(this.iteration, names, constants2);
+    optimizeNames(names, constants3) {
+      if (!super.optimizeNames(names, constants3)) return;
+      this.iteration = optimizeExpr(this.iteration, names, constants3);
       return this;
     }
     get names() {
@@ -26003,9 +26003,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     render(opts) {
       return `for(${this.varKind} ${this.name} ${this.loop} ${this.iterable})` + super.render(opts);
     }
-    optimizeNames(names, constants2) {
-      if (!super.optimizeNames(names, constants2)) return;
-      this.iterable = optimizeExpr(this.iterable, names, constants2);
+    optimizeNames(names, constants3) {
+      if (!super.optimizeNames(names, constants3)) return;
+      this.iterable = optimizeExpr(this.iterable, names, constants3);
       return this;
     }
     get names() {
@@ -26044,11 +26044,11 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       (_b = this.finally) === null || _b === void 0 || _b.optimizeNodes();
       return this;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       var _a3, _b;
-      super.optimizeNames(names, constants2);
-      (_a3 = this.catch) === null || _a3 === void 0 || _a3.optimizeNames(names, constants2);
-      (_b = this.finally) === null || _b === void 0 || _b.optimizeNames(names, constants2);
+      super.optimizeNames(names, constants3);
+      (_a3 = this.catch) === null || _a3 === void 0 || _a3.optimizeNames(names, constants3);
+      (_b = this.finally) === null || _b === void 0 || _b.optimizeNames(names, constants3);
       return this;
     }
     get names() {
@@ -26297,7 +26297,7 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
   function addExprNames(names, from) {
     return from instanceof code_1._CodeOrName ? addNames(names, from.names) : names;
   }
-  function optimizeExpr(expr, names, constants2) {
+  function optimizeExpr(expr, names, constants3) {
     if (expr instanceof code_1.Name) return replaceName(expr);
     if (!canOptimize(expr)) return expr;
     return new code_1._Code(expr._items.reduce((items, c) => {
@@ -26307,13 +26307,13 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       return items;
     }, []));
     function replaceName(n) {
-      const c = constants2[n.str];
+      const c = constants3[n.str];
       if (c === void 0 || names[n.str] !== 1) return n;
       delete names[n.str];
       return c;
     }
     function canOptimize(e) {
-      return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants2[c.str] !== void 0);
+      return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants3[c.str] !== void 0);
     }
   }
   function subtractNames(names, from) {
@@ -28237,8 +28237,8 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     for (let i = 0; i < str.length; i++) if (str[i] === token) ind++;
     return ind;
   }
-  function removeDotSegments(path3) {
-    let input2 = path3;
+  function removeDotSegments(path4) {
+    let input2 = path4;
     const output2 = [];
     let nextSlash = -1;
     let len = 0;
@@ -28576,8 +28576,8 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     }
     if (wsComponent.resourceName) {
       const queryIndex = wsComponent.resourceName.indexOf("?");
-      const path3 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-      wsComponent.path = path3 && path3 !== "/" ? path3 : void 0;
+      const path4 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+      wsComponent.path = path4 && path4 !== "/" ? path4 : void 0;
       wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
       wsComponent.resourceName = void 0;
     }
@@ -35147,7 +35147,7 @@ function sortStates(states) {
     return a.position - b.position;
   });
 }
-var BOARD_VERSION = "0.5.1";
+var BOARD_VERSION = "0.5.3";
 
 // src/linear.ts
 var LINEAR_GRAPHQL_URL = "https://api.linear.app/graphql";
@@ -35829,25 +35829,630 @@ function createKeyStore(file2 = path.join(
   };
 }
 
+// ../shared/updater.ts
+import { execFile as execFile2 } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+  accessSync,
+  constants,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync
+} from "node:fs";
+import { homedir } from "node:os";
+import path2 from "node:path";
+import { promisify } from "node:util";
+var execFileAsync = promisify(execFile2);
+var MARKETPLACE_NAME = "local-linear-board";
+var CODEX_PLUGIN_ID = `linear-board@${MARKETPLACE_NAME}`;
+var CHECK_COOLDOWN_MS = 5 * 6e4;
+var GIT_TIMEOUT_MS = 15e3;
+var CODEX_TIMEOUT_MS = 45e3;
+var WINDOWS = process.platform === "win32";
+function normalizedPath(p) {
+  const resolved = path2.resolve(p);
+  return WINDOWS ? resolved.replace(/^\\\\\?\\UNC\\/i, "\\\\").replace(/^\\\\\?\\/, "").toLowerCase() : resolved;
+}
+function readJsonSafe(filePath) {
+  try {
+    return JSON.parse(readFileSync(filePath, "utf8"));
+  } catch {
+    return null;
+  }
+}
+function fileSha256(filePath) {
+  try {
+    return createHash("sha256").update(readFileSync(filePath)).digest("hex");
+  } catch {
+    return null;
+  }
+}
+function distFilesDiffer(repoDistDir, installedDistDir) {
+  for (const name of ["app.html", "server.mjs"]) {
+    const repoHash = fileSha256(path2.join(repoDistDir, name));
+    if (!repoHash) continue;
+    const installedHash = fileSha256(path2.join(installedDistDir, name));
+    if (installedHash !== repoHash) return true;
+  }
+  return false;
+}
+function isValidLinearBoardRepo(dir) {
+  return existsSync(path2.join(dir, ".git")) && existsSync(path2.join(dir, "antigravity", "plugin.json")) && existsSync(path2.join(dir, "codex", ".codex-plugin", "plugin.json"));
+}
+function findExecutable(name, extraPaths = []) {
+  const binary = WINDOWS ? `${name}.exe` : name;
+  const pathDirs = (process.env.PATH ?? "").split(path2.delimiter).map((dir) => dir.replace(/^"|"$/g, "")).filter((dir) => path2.isAbsolute(dir));
+  for (const candidate of [...extraPaths, ...pathDirs.map((dir) => path2.join(dir, binary))]) {
+    try {
+      accessSync(candidate, constants.X_OK);
+      return candidate;
+    } catch {
+    }
+  }
+  return null;
+}
+async function resolveCodexExecutable(explicit) {
+  if (explicit !== void 0) return explicit;
+  const localAppData = process.env.LOCALAPPDATA;
+  const extraPaths = [];
+  if (WINDOWS && localAppData) {
+    extraPaths.push(path2.join(localAppData, "Programs", "OpenAI", "Codex", "bin", "codex.exe"));
+  }
+  const direct = findExecutable("codex", extraPaths);
+  if (direct) return direct;
+  if (!WINDOWS) return null;
+  const powershell = path2.join(
+    process.env.SystemRoot ?? "C:\\Windows",
+    "System32",
+    "WindowsPowerShell",
+    "v1.0",
+    "powershell.exe"
+  );
+  try {
+    const { stdout } = await execFileAsync(
+      powershell,
+      [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        '$p = Get-AppxPackage -Name OpenAI.Codex | Sort-Object Version -Descending | Select-Object -First 1; if ($p) { Join-Path $p.InstallLocation "app/resources/codex.exe" }'
+      ],
+      { windowsHide: true, timeout: 5e3, encoding: "utf8" }
+    );
+    const found = stdout.trim();
+    if (found && existsSync(found)) return found;
+  } catch {
+  }
+  return null;
+}
+async function runExec(command, args, options = {}) {
+  return execFileAsync(command, args, {
+    cwd: options.cwd ?? homedir(),
+    timeout: options.timeout ?? GIT_TIMEOUT_MS,
+    windowsHide: true,
+    encoding: "utf8",
+    maxBuffer: 8 * 1024 * 1024
+  });
+}
+async function runCodexJson(codexBin, args) {
+  const { stdout } = await runExec(codexBin, args, { timeout: CODEX_TIMEOUT_MS });
+  return JSON.parse(stdout);
+}
+function getDefaultUserConfigDir() {
+  return path2.join(homedir(), ".config", "linear-board");
+}
+function getDefaultAntigravityDir() {
+  return path2.join(homedir(), ".gemini", "config", "plugins", "linear-board");
+}
+function saveRepoSourcePointer(repoDir, antigravityDir = getDefaultAntigravityDir(), userConfigDir = getDefaultUserConfigDir()) {
+  const payload = JSON.stringify(
+    { repoDir: path2.resolve(repoDir), updatedAt: (/* @__PURE__ */ new Date()).toISOString() },
+    null,
+    2
+  ) + "\n";
+  try {
+    mkdirSync(userConfigDir, { recursive: true });
+    writeFileSync(path2.join(userConfigDir, "repo-source.json"), payload, "utf8");
+  } catch {
+  }
+  if (existsSync(antigravityDir)) {
+    try {
+      writeFileSync(path2.join(antigravityDir, "repo-source.json"), payload, "utf8");
+    } catch {
+    }
+  }
+}
+async function discoverRepoDir(options) {
+  const candidates = [];
+  if (options.repoDir) candidates.push(options.repoDir);
+  if (process.env.LINEAR_BOARD_REPO) candidates.push(process.env.LINEAR_BOARD_REPO);
+  let cursor = path2.resolve(options.moduleDir);
+  for (let i = 0; i < 6; i++) {
+    candidates.push(cursor);
+    const parent = path2.dirname(cursor);
+    if (parent === cursor) break;
+    cursor = parent;
+  }
+  const pluginRoot = path2.resolve(options.moduleDir, "..");
+  const pluginPointer = readJsonSafe(path2.join(pluginRoot, "repo-source.json"));
+  if (pluginPointer?.repoDir) candidates.push(pluginPointer.repoDir);
+  const userConfigDir = options.userConfigDir ?? getDefaultUserConfigDir();
+  const userPointer = readJsonSafe(path2.join(userConfigDir, "repo-source.json"));
+  if (userPointer?.repoDir) candidates.push(userPointer.repoDir);
+  for (const candidate of candidates) {
+    if (candidate && isValidLinearBoardRepo(candidate)) {
+      return path2.resolve(candidate);
+    }
+  }
+  const codexBin = await resolveCodexExecutable(options.codexCommand);
+  if (codexBin) {
+    try {
+      const result = await runCodexJson(codexBin, [
+        "plugin",
+        "marketplace",
+        "list",
+        "--json"
+      ]);
+      const market = result.marketplaces?.find((m) => m.name === MARKETPLACE_NAME);
+      if (market?.root && isValidLinearBoardRepo(market.root)) {
+        return path2.resolve(market.root);
+      }
+    } catch {
+    }
+  }
+  return null;
+}
+function readManifestVersion(filePath) {
+  const data = readJsonSafe(filePath);
+  return typeof data?.version === "string" ? data.version : null;
+}
+function inspectAntigravityHost(repoDir, antigravityDir) {
+  const repoRoot = path2.join(repoDir, "antigravity");
+  const repoVersion = readManifestVersion(path2.join(repoRoot, "plugin.json"));
+  const installedVersion = readManifestVersion(path2.join(antigravityDir, "plugin.json"));
+  const installed = installedVersion !== null;
+  if (!installed) {
+    return { installed: false, version: null, repoVersion, outOfSync: false };
+  }
+  const outOfSync = installedVersion !== repoVersion || distFilesDiffer(path2.join(repoRoot, "dist"), path2.join(antigravityDir, "dist"));
+  return { installed: true, version: installedVersion, repoVersion, outOfSync };
+}
+async function inspectCodexHost(repoDir, codexBin) {
+  const repoRoot = path2.join(repoDir, "codex");
+  const repoVersion = readManifestVersion(path2.join(repoRoot, ".codex-plugin", "plugin.json"));
+  if (!codexBin) {
+    return { installed: false, version: null, repoVersion, outOfSync: false };
+  }
+  try {
+    const [listData, marketData] = await Promise.all([
+      runCodexJson(codexBin, ["plugin", "list", "--json"]),
+      runCodexJson(codexBin, [
+        "plugin",
+        "marketplace",
+        "list",
+        "--json"
+      ])
+    ]);
+    const installed = listData.installed?.find((entry) => entry.pluginId === CODEX_PLUGIN_ID);
+    const market = marketData.marketplaces?.find((entry) => entry.name === MARKETPLACE_NAME);
+    const pointsElsewhere = Boolean(
+      market?.root && normalizedPath(market.root) !== normalizedPath(repoDir)
+    );
+    if (!installed) {
+      return {
+        installed: false,
+        version: null,
+        repoVersion,
+        outOfSync: pointsElsewhere,
+        pointsElsewhere
+      };
+    }
+    const installedVersion = installed.version ?? null;
+    let distOutOfSync = false;
+    if (installedVersion) {
+      const cacheDist = path2.join(
+        homedir(),
+        ".codex",
+        "plugins",
+        "cache",
+        MARKETPLACE_NAME,
+        "linear-board",
+        installedVersion,
+        "dist"
+      );
+      if (existsSync(cacheDist)) {
+        distOutOfSync = distFilesDiffer(path2.join(repoRoot, "dist"), cacheDist);
+      }
+    }
+    const outOfSync = pointsElsewhere || installedVersion !== repoVersion || distOutOfSync;
+    return {
+      installed: true,
+      version: installedVersion,
+      repoVersion,
+      outOfSync,
+      pointsElsewhere
+    };
+  } catch {
+    return { installed: false, version: null, repoVersion, outOfSync: false };
+  }
+}
+function syncAntigravityPluginInPlace(repoDir, antigravityDir = getDefaultAntigravityDir(), userConfigDir = getDefaultUserConfigDir()) {
+  const sourceDir = path2.join(repoDir, "antigravity");
+  mkdirSync(antigravityDir, { recursive: true });
+  for (const file2 of ["plugin.json", "mcp_config.json", "README.md"]) {
+    const src = path2.join(sourceDir, file2);
+    if (existsSync(src)) {
+      cpSync(src, path2.join(antigravityDir, file2), { force: true });
+    }
+  }
+  for (const dir of ["assets", "skills", "dist"]) {
+    const src = path2.join(sourceDir, dir);
+    if (existsSync(src)) {
+      cpSync(src, path2.join(antigravityDir, dir), { recursive: true, force: true });
+    }
+  }
+  saveRepoSourcePointer(repoDir, antigravityDir, userConfigDir);
+}
+async function tryRefreshAntigravityMcp() {
+  const address = process.env.ANTIGRAVITY_LS_ADDRESS;
+  const csrfToken = process.env.ANTIGRAVITY_CSRF_TOKEN;
+  if (!address || !csrfToken) return false;
+  try {
+    const response = await fetch(
+      `http://${address}/exa.language_server_pb.LanguageServerService/RefreshMcpServers`,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-codeium-csrf-token": csrfToken
+        },
+        body: JSON.stringify({ serverName: "linear-board_board" }),
+        signal: AbortSignal.timeout(3e3)
+      }
+    );
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+async function syncCodexPlugin(codexBin, repoDir) {
+  const repoVersion = readManifestVersion(path2.join(repoDir, "codex", ".codex-plugin", "plugin.json"));
+  const [listData, marketData] = await Promise.all([
+    runCodexJson(codexBin, ["plugin", "list", "--json"]),
+    runCodexJson(codexBin, [
+      "plugin",
+      "marketplace",
+      "list",
+      "--json"
+    ])
+  ]);
+  const installed = listData.installed?.find((entry) => entry.pluginId === CODEX_PLUGIN_ID);
+  const market = marketData.marketplaces?.find((entry) => entry.name === MARKETPLACE_NAME);
+  const pointsElsewhere = Boolean(
+    market?.root && normalizedPath(market.root) !== normalizedPath(repoDir)
+  );
+  const releaseCacheCwd = () => {
+    try {
+      const cacheRoot = normalizedPath(path2.join(homedir(), ".codex", "plugins", "cache"));
+      if (normalizedPath(process.cwd()).startsWith(cacheRoot)) {
+        process.chdir(homedir());
+      }
+    } catch {
+    }
+  };
+  if (pointsElsewhere) {
+    releaseCacheCwd();
+    if (installed) {
+      await runCodexJson(codexBin, ["plugin", "remove", CODEX_PLUGIN_ID, "--json"]);
+    }
+    await runCodexJson(codexBin, ["plugin", "marketplace", "remove", MARKETPLACE_NAME, "--json"]);
+    await runCodexJson(codexBin, ["plugin", "marketplace", "add", repoDir, "--json"]);
+    await runCodexJson(codexBin, ["plugin", "add", CODEX_PLUGIN_ID, "--json"]);
+  } else {
+    if (!market) {
+      await runCodexJson(codexBin, ["plugin", "marketplace", "add", repoDir, "--json"]);
+    }
+    if (installed && installed.version === repoVersion) {
+      releaseCacheCwd();
+      await runCodexJson(codexBin, ["plugin", "remove", CODEX_PLUGIN_ID, "--json"]);
+    }
+    await runCodexJson(codexBin, ["plugin", "add", CODEX_PLUGIN_ID, "--json"]);
+  }
+  const after = await runCodexJson(codexBin, [
+    "plugin",
+    "list",
+    "--json"
+  ]);
+  const added = after.installed?.find((entry) => entry.pluginId === CODEX_PLUGIN_ID);
+  if (!added || repoVersion && added.version !== repoVersion) {
+    throw new Error(
+      `Codex plugin version mismatch after update (expected ${repoVersion ?? "unknown"}, got ${added?.version ?? "none"}).`
+    );
+  }
+}
+function createBoardUpdater(options) {
+  const remote = options.remote ?? "origin";
+  const targetBranch = options.branch ?? "main";
+  const antigravityDir = options.antigravityDir ?? getDefaultAntigravityDir();
+  const userConfigDir = options.userConfigDir ?? getDefaultUserConfigDir();
+  const cooldownMs = options.cooldownMs ?? CHECK_COOLDOWN_MS;
+  const gitBin = options.gitCommand ?? findExecutable("git") ?? "git";
+  let cachedCheck = null;
+  let applyInFlight = null;
+  async function git(repoDir, args) {
+    const { stdout } = await runExec(gitBin, ["-C", repoDir, ...args], {
+      cwd: repoDir,
+      timeout: GIT_TIMEOUT_MS
+    });
+    return stdout.trim();
+  }
+  async function checkForUpdate(params = {}) {
+    const now = Date.now();
+    if (!params.force && cachedCheck && !cachedCheck.status.error && now - cachedCheck.timestamp < cooldownMs) {
+      return cachedCheck.status;
+    }
+    const checkedAt = new Date(now).toISOString();
+    const repoDir = await discoverRepoDir({
+      repoDir: options.repoDir,
+      moduleDir: options.moduleDir,
+      userConfigDir,
+      codexCommand: options.codexCommand
+    });
+    const emptyHost = {
+      installed: false,
+      version: null,
+      repoVersion: null,
+      outOfSync: false
+    };
+    if (!repoDir) {
+      const unsupported = {
+        supported: false,
+        hasUpdate: false,
+        repoDir: null,
+        branch: null,
+        currentVersion: options.currentVersion,
+        remoteVersion: null,
+        localCommit: null,
+        remoteCommit: null,
+        behindCount: 0,
+        aheadCount: 0,
+        latestSubject: null,
+        isDirty: false,
+        localOutOfSync: false,
+        hosts: { antigravity: emptyHost, codex: emptyHost },
+        checkedAt,
+        error: "Local Linear Board Git repository not found. Run install.mjs or deploy.mjs once to link it."
+      };
+      return unsupported;
+    }
+    let fetchError;
+    try {
+      await git(repoDir, ["fetch", remote, targetBranch, "--quiet"]);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      fetchError = `Git fetch failed: ${msg.split("\n")[0]}`;
+    }
+    const remoteRef = `${remote}/${targetBranch}`;
+    let branch = null;
+    let localCommit = null;
+    let remoteCommit = null;
+    let aheadCount = 0;
+    let behindCount = 0;
+    let latestSubject = null;
+    let isDirty = false;
+    let remoteVersion = null;
+    try {
+      branch = await git(repoDir, ["rev-parse", "--abbrev-ref", "HEAD"]);
+      localCommit = await git(repoDir, ["rev-parse", "--short", "HEAD"]);
+      const porcelain = await git(repoDir, ["status", "--porcelain"]);
+      isDirty = porcelain.length > 0;
+    } catch (err) {
+      fetchError ??= err instanceof Error ? err.message : String(err);
+    }
+    try {
+      remoteCommit = await git(repoDir, ["rev-parse", "--short", remoteRef]);
+      const counts = await git(repoDir, ["rev-list", "--left-right", "--count", `HEAD...${remoteRef}`]);
+      const [aheadStr, behindStr] = counts.split(/\s+/);
+      aheadCount = Number(aheadStr) || 0;
+      behindCount = Number(behindStr) || 0;
+      latestSubject = await git(repoDir, ["log", "-1", "--format=%s", remoteRef]);
+      const manifestRel = options.host === "codex" ? "codex/.codex-plugin/plugin.json" : "antigravity/plugin.json";
+      const manifestRaw = await git(repoDir, ["show", `${remoteRef}:${manifestRel}`]);
+      const parsed = JSON.parse(manifestRaw);
+      remoteVersion = typeof parsed.version === "string" ? parsed.version : null;
+    } catch {
+    }
+    const codexBin = await resolveCodexExecutable(options.codexCommand);
+    const antigravityStatus = inspectAntigravityHost(repoDir, antigravityDir);
+    const codexStatus = await inspectCodexHost(repoDir, codexBin);
+    const hostRepoVersion = options.host === "codex" ? codexStatus.repoVersion : antigravityStatus.repoVersion;
+    const localOutOfSync = antigravityStatus.outOfSync || codexStatus.outOfSync;
+    const hasUpdate = behindCount > 0 || localOutOfSync;
+    const status = {
+      supported: true,
+      hasUpdate,
+      repoDir,
+      branch,
+      currentVersion: options.currentVersion,
+      remoteVersion: remoteVersion ?? hostRepoVersion,
+      localCommit,
+      remoteCommit,
+      behindCount,
+      aheadCount,
+      latestSubject,
+      isDirty,
+      localOutOfSync,
+      hosts: {
+        antigravity: antigravityStatus,
+        codex: codexStatus
+      },
+      checkedAt,
+      error: fetchError
+    };
+    cachedCheck = { status, timestamp: Date.now() };
+    return status;
+  }
+  async function applyUpdate() {
+    if (applyInFlight) return applyInFlight;
+    applyInFlight = (async () => {
+      const before = await checkForUpdate({ force: true });
+      if (!before.supported || !before.repoDir) {
+        return {
+          ok: false,
+          pulled: false,
+          previousCommit: null,
+          newCommit: null,
+          updatedHosts: [],
+          skippedHosts: [],
+          antigravityRefreshed: false,
+          needsReopen: false,
+          message: before.error ?? "Local Linear Board Git repository not found.",
+          status: before
+        };
+      }
+      const repoDir = before.repoDir;
+      let pulled = false;
+      if (before.behindCount > 0) {
+        if (before.branch !== targetBranch) {
+          return {
+            ok: false,
+            pulled: false,
+            previousCommit: before.localCommit,
+            newCommit: before.localCommit,
+            updatedHosts: [],
+            skippedHosts: [],
+            antigravityRefreshed: false,
+            needsReopen: false,
+            message: `Current branch is "${before.branch ?? "detached"}". Switch to "${targetBranch}" before pulling updates.`,
+            status: before
+          };
+        }
+        if (before.isDirty) {
+          return {
+            ok: false,
+            pulled: false,
+            previousCommit: before.localCommit,
+            newCommit: before.localCommit,
+            updatedHosts: [],
+            skippedHosts: [],
+            antigravityRefreshed: false,
+            needsReopen: false,
+            message: `Uncommitted local edits detected in ${repoDir}. Commit or stash them before pulling from GitHub.`,
+            status: before
+          };
+        }
+        try {
+          await git(repoDir, ["pull", "--ff-only", remote, targetBranch]);
+          pulled = true;
+        } catch (err) {
+          const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
+          return {
+            ok: false,
+            pulled: false,
+            previousCommit: before.localCommit,
+            newCommit: before.localCommit,
+            updatedHosts: [],
+            skippedHosts: [],
+            antigravityRefreshed: false,
+            needsReopen: false,
+            message: `Fast-forward pull failed: ${reason}`,
+            status: before
+          };
+        }
+      }
+      const updatedHosts = [];
+      const skippedHosts = [];
+      let antigravityRefreshed = false;
+      if (options.host === "antigravity" || before.hosts.antigravity.installed) {
+        try {
+          syncAntigravityPluginInPlace(repoDir, antigravityDir, userConfigDir);
+          updatedHosts.push("antigravity");
+          antigravityRefreshed = await tryRefreshAntigravityMcp();
+        } catch (err) {
+          const reason = err instanceof Error ? err.message : String(err);
+          skippedHosts.push(`Antigravity (${reason})`);
+        }
+      } else {
+        skippedHosts.push("Antigravity (not installed)");
+      }
+      const codexBin = await resolveCodexExecutable(options.codexCommand);
+      if (codexBin) {
+        try {
+          await syncCodexPlugin(codexBin, repoDir);
+          saveRepoSourcePointer(repoDir, antigravityDir, userConfigDir);
+          updatedHosts.push("codex");
+        } catch (err) {
+          const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
+          skippedHosts.push(`Codex (${reason})`);
+        }
+      } else if (options.host === "codex") {
+        skippedHosts.push("Codex (codex CLI not found)");
+      }
+      cachedCheck = null;
+      const after = await checkForUpdate({ force: true });
+      const ok = updatedHosts.length > 0;
+      const hostLabel = updatedHosts.map((h) => h === "antigravity" ? "Antigravity" : "Codex").join(" & ");
+      const parts = [];
+      if (pulled && after.localCommit) {
+        parts.push(`Pulled ${after.localCommit}`);
+      }
+      if (hostLabel) {
+        parts.push(`Updated ${hostLabel}`);
+      }
+      if (skippedHosts.length > 0) {
+        parts.push(`Skipped: ${skippedHosts.join(", ")}`);
+      }
+      if (ok) {
+        parts.push("Reopen Linear Board to load the latest UI.");
+      }
+      return {
+        ok,
+        pulled,
+        previousCommit: before.localCommit,
+        newCommit: after.localCommit,
+        updatedHosts,
+        skippedHosts,
+        antigravityRefreshed,
+        needsReopen: ok,
+        message: parts.join(" \xB7 ") || "No targets updated.",
+        status: after
+      };
+    })();
+    try {
+      return await applyInFlight;
+    } finally {
+      applyInFlight = null;
+    }
+  }
+  return {
+    checkForUpdate,
+    applyUpdate
+  };
+}
+
 // src/server.ts
 var APP_URI = `ui://linear-board/${BOARD_VERSION}/app.html`;
-var __dirname = path2.dirname(fileURLToPath(import.meta.url));
-var DEFAULT_HTML_PATH = path2.resolve(__dirname, "app.html");
+var __dirname = path3.dirname(fileURLToPath(import.meta.url));
+var DEFAULT_HTML_PATH = path3.resolve(__dirname, "app.html");
 var boardIcons = [{
-  src: `data:image/svg+xml;base64,${readFileSync(new URL("../assets/logo.svg", import.meta.url)).toString("base64")}`,
+  src: `data:image/svg+xml;base64,${readFileSync2(new URL("../assets/logo.svg", import.meta.url)).toString("base64")}`,
   mimeType: "image/svg+xml",
   sizes: ["any"]
 }];
 var boardAppearance = { title: "Linear Board", icons: boardIcons };
 var cachedHtml = null;
-async function loadAppHtml() {
-  if (process.env.LINEAR_BOARD_HTML) {
-    return fs2.readFile(process.env.LINEAR_BOARD_HTML, "utf-8");
+async function loadAppHtml(htmlPath = process.env.LINEAR_BOARD_HTML ?? DEFAULT_HTML_PATH) {
+  const stat = await fs2.stat(htmlPath);
+  if (!cachedHtml || cachedHtml.path !== htmlPath || cachedHtml.mtimeMs !== stat.mtimeMs) {
+    cachedHtml = {
+      path: htmlPath,
+      mtimeMs: stat.mtimeMs,
+      text: await fs2.readFile(htmlPath, "utf-8")
+    };
   }
-  if (!cachedHtml) {
-    cachedHtml = await fs2.readFile(DEFAULT_HTML_PATH, "utf-8");
-  }
-  return cachedHtml;
+  return cachedHtml.text;
 }
 function formatBoardSummaryText(board) {
   if (board.needsAuth) {
@@ -35993,7 +36598,7 @@ function createBoardServer(client, htmlLoader = loadAppHtml) {
     let key;
     try {
       key = privateDecrypt(
-        { key: keyPair.privateKey, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" },
+        { key: keyPair.privateKey, padding: constants2.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" },
         Buffer.from(encryptedKey, "base64")
       ).toString("utf8").trim();
     } catch {
@@ -36134,6 +36739,11 @@ function createBoardServer(client, htmlLoader = loadAppHtml) {
       };
     }
   );
+  const updater = createBoardUpdater({
+    host: "codex",
+    currentVersion: BOARD_VERSION,
+    moduleDir: __dirname
+  });
   j(
     server,
     "comment_create",
@@ -36156,6 +36766,53 @@ function createBoardServer(client, htmlLoader = loadAppHtml) {
       return {
         content: [{ type: "text", text: `Comment added (${comment.id})` }],
         structuredContent: { comment }
+      };
+    }
+  );
+  j(
+    server,
+    "update_check",
+    {
+      title: "Check Plugin Updates",
+      description: "App-only check for GitHub updates and local Antigravity/Codex sync status.",
+      inputSchema: external_exports.object({
+        force: external_exports.boolean().optional()
+      }),
+      _meta: {
+        ui: {
+          resourceUri: APP_URI,
+          visibility: ["app"]
+        }
+      }
+    },
+    async ({ force }) => {
+      const status = await updater.checkForUpdate({ force });
+      const summary = status.hasUpdate ? `Update available (${status.behindCount} behind, localOutOfSync=${status.localOutOfSync})` : `Up to date (${status.currentVersion})`;
+      return {
+        content: [{ type: "text", text: summary }],
+        structuredContent: status
+      };
+    }
+  );
+  j(
+    server,
+    "update_apply",
+    {
+      title: "Apply Plugin Update",
+      description: "App-only action to pull GitHub updates and sync Antigravity & Codex plugins.",
+      inputSchema: external_exports.object({}),
+      _meta: {
+        ui: {
+          resourceUri: APP_URI,
+          visibility: ["app"]
+        }
+      }
+    },
+    async () => {
+      const result = await updater.applyUpdate();
+      return {
+        content: [{ type: "text", text: result.message }],
+        structuredContent: result
       };
     }
   );
@@ -36183,6 +36840,7 @@ if (isMainModule()) {
 export {
   APP_URI,
   createBoardServer,
+  createBoardUpdater,
   createKeyStore,
   createLinearClient,
   formatBoardSummaryText,

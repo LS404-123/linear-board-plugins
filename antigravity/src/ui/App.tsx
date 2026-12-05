@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowUpCircle,
   ChevronLeft,
   ChevronRight,
   Columns3,
@@ -21,6 +22,8 @@ import type {
   LinearIssueDetail,
   LinearIssueSummary,
   LinearState,
+  UpdateApplyResult,
+  UpdateStatus,
 } from '../shared.js';
 import { BOARD_VERSION, PRIORITY_META } from '../shared.js';
 import {
@@ -60,7 +63,10 @@ export function App() {
   const [collapsedGroupIds, setCollapsedGroupIds] = useState<Set<string>>(
     () => new Set(),
   );
-  const [openPanel, setOpenPanel] = useState<'display' | 'filters' | null>(null);
+  const [openPanel, setOpenPanel] = useState<'display' | 'filters' | 'update' | null>(null);
+  const [updateStatus, setUpdateStatus] = useState<UpdateStatus | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [applyingUpdate, setApplyingUpdate] = useState(false);
   const [searchDraft, setSearchDraft] = useState('');
   const [selectedIssue, setSelectedIssue] = useState<LinearIssueSummary | null>(null);
   const [issueHistory, setIssueHistory] = useState<LinearIssueSummary[]>([]);
@@ -76,6 +82,8 @@ export function App() {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const displayButtonRef = useRef<HTMLButtonElement | null>(null);
   const filterButtonRef = useRef<HTMLButtonElement | null>(null);
+  const updateButtonRef = useRef<HTMLButtonElement | null>(null);
+  const updateCheckedOnMountRef = useRef(false);
   const searchTimerRef = useRef<number | null>(null);
   const requestedSearchRef = useRef<Pick<BoardFilters, 'query'> | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -196,6 +204,51 @@ export function App() {
     };
   }, [app, fetchWithFilters]);
 
+  const checkForUpdates = useCallback(
+    async (force = false, silent = false) => {
+      if (!app) return;
+      setCheckingUpdate(true);
+      try {
+        const status = await callStructuredTool<UpdateStatus>(app, 'update_check', { force });
+        setUpdateStatus(status);
+        if (!silent && !status.hasUpdate && !status.error) {
+          notify(`Linear Board v${status.currentVersion} is up to date`, 'info');
+        }
+      } catch (err) {
+        if (!silent) {
+          notify(err instanceof Error ? err.message : 'Update check failed', 'error');
+        }
+      } finally {
+        setCheckingUpdate(false);
+      }
+    },
+    [app, notify],
+  );
+
+  const handleApplyUpdate = useCallback(async () => {
+    if (!app || applyingUpdate) return;
+    setApplyingUpdate(true);
+    try {
+      const result = await callStructuredTool<UpdateApplyResult>(app, 'update_apply', {});
+      if (result.status) setUpdateStatus(result.status);
+      notify(result.message, result.ok ? 'success' : 'error');
+      if (result.ok) setOpenPanel(null);
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Update failed', 'error');
+    } finally {
+      setApplyingUpdate(false);
+    }
+  }, [app, applyingUpdate, notify]);
+
+  useEffect(() => {
+    if (!app || !board || updateCheckedOnMountRef.current) return;
+    updateCheckedOnMountRef.current = true;
+    const timer = window.setTimeout(() => {
+      void checkForUpdates(false, true);
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [app, board, checkForUpdates]);
+
   useEffect(() => {
     const onOutsideClick = (e: MouseEvent) => {
       const target = e.target as Node;
@@ -203,7 +256,8 @@ export function App() {
         openPanel &&
         !panelRef.current?.contains(target) &&
         !displayButtonRef.current?.contains(target) &&
-        !filterButtonRef.current?.contains(target)
+        !filterButtonRef.current?.contains(target) &&
+        !updateButtonRef.current?.contains(target)
       ) {
         setOpenPanel(null);
       }
@@ -212,7 +266,13 @@ export function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && openPanel && !selectedIssue && createForStateId === null) {
         setOpenPanel(null);
-        (openPanel === 'display' ? displayButtonRef : filterButtonRef).current?.focus();
+        const targetRef =
+          openPanel === 'display'
+            ? displayButtonRef
+            : openPanel === 'update'
+              ? updateButtonRef
+              : filterButtonRef;
+        targetRef.current?.focus();
         return;
       }
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -618,6 +678,32 @@ export function App() {
 
           <div className="toolbar-spacer" />
 
+          {(updateStatus?.hasUpdate || openPanel === 'update') && (
+            <button
+              ref={updateButtonRef}
+              type="button"
+              className="btn toolbar-action btn-accent-soft"
+              onClick={() => setOpenPanel(openPanel === 'update' ? null : 'update')}
+              aria-label="Plugin updates"
+              title={
+                updateStatus?.behindCount
+                  ? `GitHub update ready (${updateStatus.behindCount} new commit${updateStatus.behindCount > 1 ? 's' : ''})`
+                  : 'Sync local plugins'
+              }
+              aria-expanded={openPanel === 'update'}
+              aria-controls={openPanel === 'update' ? 'board-update' : undefined}
+            >
+              <ArrowUpCircle size={12} aria-hidden="true" />
+              <span className="toolbar-action-label">
+                {updateStatus?.behindCount
+                  ? updateStatus.remoteVersion && updateStatus.remoteVersion !== updateStatus.currentVersion
+                    ? `Update v${updateStatus.remoteVersion}`
+                    : 'Update'
+                  : 'Sync'}
+              </span>
+            </button>
+          )}
+
           <button
             ref={displayButtonRef}
             type="button"
@@ -836,6 +922,124 @@ export function App() {
               <input type="checkbox" checked={hideEmptyCols} onChange={(e) => setHideEmptyCols(e.target.checked)} />
               Hide empty groups
             </label>
+            <div className="update-footer">
+              <span className="update-version-meta">
+                v{BOARD_VERSION}
+                {updateStatus?.hasUpdate ? ' · Update ready' : updateStatus?.supported ? ' · Up to date' : ''}
+              </span>
+              <button
+                type="button"
+                className="btn btn-xs btn-ghost"
+                disabled={checkingUpdate || applyingUpdate}
+                onClick={() => {
+                  setOpenPanel('update');
+                  void checkForUpdates(true, true);
+                }}
+              >
+                <RefreshCw size={11} className={checkingUpdate ? 'spin' : ''} aria-hidden="true" />
+                Check updates
+              </button>
+            </div>
+          </div>
+        )}
+
+        {openPanel === 'update' && (
+          <div id="board-update" ref={panelRef} className="board-controls update-panel" tabIndex={-1} role="group" aria-label="Plugin updates">
+            <div className="update-header">
+              <strong>Plugin Updates</strong>
+              <span className="count-badge">v{BOARD_VERSION}</span>
+            </div>
+            {checkingUpdate && !updateStatus ? (
+              <div className="update-note">Checking GitHub…</div>
+            ) : updateStatus ? (
+              <>
+                <div className="update-summary">
+                  {updateStatus.behindCount > 0 ? (
+                    <>
+                      <div>
+                        <strong>{updateStatus.behindCount}</strong> new commit{updateStatus.behindCount > 1 ? 's' : ''} on GitHub
+                        {updateStatus.localCommit && updateStatus.remoteCommit && (
+                          <span className="update-commits"> ({updateStatus.localCommit} → {updateStatus.remoteCommit})</span>
+                        )}
+                      </div>
+                      {updateStatus.latestSubject && (
+                        <div className="update-subject" title={updateStatus.latestSubject}>
+                          {updateStatus.latestSubject}
+                        </div>
+                      )}
+                    </>
+                  ) : updateStatus.localOutOfSync ? (
+                    <div>Local repo is up to date, but installed plugin files need syncing.</div>
+                  ) : (
+                    <div>Up to date with GitHub ({updateStatus.localCommit ?? 'main'}).</div>
+                  )}
+                </div>
+
+                {updateStatus.supported && (
+                  <div className="update-hosts">
+                    <div className="update-host-row">
+                      <span>Antigravity</span>
+                      <span className={updateStatus.hosts.antigravity.outOfSync ? 'update-badge-warn' : 'update-badge-ok'}>
+                        {!updateStatus.hosts.antigravity.installed
+                          ? 'Not installed'
+                          : updateStatus.hosts.antigravity.outOfSync
+                            ? `v${updateStatus.hosts.antigravity.version} · Needs sync`
+                            : `v${updateStatus.hosts.antigravity.version} · Synced`}
+                      </span>
+                    </div>
+                    <div className="update-host-row">
+                      <span>Codex</span>
+                      <span className={updateStatus.hosts.codex.outOfSync ? 'update-badge-warn' : 'update-badge-ok'}>
+                        {!updateStatus.hosts.codex.installed
+                          ? updateStatus.hosts.codex.pointsElsewhere ? 'Points elsewhere' : 'Not installed'
+                          : updateStatus.hosts.codex.pointsElsewhere
+                            ? `v${updateStatus.hosts.codex.version} · Other path`
+                            : updateStatus.hosts.codex.outOfSync
+                              ? `v${updateStatus.hosts.codex.version} · Needs sync`
+                              : `v${updateStatus.hosts.codex.version} · Synced`}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {updateStatus.isDirty && updateStatus.behindCount > 0 && (
+                  <div className="update-warning">
+                    Local uncommitted changes detected. Commit or stash them in the repo before pulling from GitHub.
+                  </div>
+                )}
+
+                {updateStatus.error && (
+                  <div className="update-warning">{updateStatus.error}</div>
+                )}
+
+                <div className="update-actions">
+                  {updateStatus.hasUpdate && updateStatus.supported && (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      disabled={applyingUpdate || checkingUpdate || (updateStatus.behindCount > 0 && updateStatus.isDirty)}
+                      onClick={() => void handleApplyUpdate()}
+                    >
+                      <RefreshCw size={12} className={applyingUpdate ? 'spin' : ''} aria-hidden="true" />
+                      {applyingUpdate
+                        ? 'Updating…'
+                        : updateStatus.behindCount > 0
+                          ? 'Pull & Sync Both'
+                          : 'Sync Plugins'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    disabled={checkingUpdate || applyingUpdate}
+                    onClick={() => void checkForUpdates(true, false)}
+                  >
+                    <RefreshCw size={12} className={checkingUpdate ? 'spin' : ''} aria-hidden="true" />
+                    Check again
+                  </button>
+                </div>
+              </>
+            ) : null}
           </div>
         )}
       </header>

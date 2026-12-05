@@ -1,6 +1,6 @@
 {
   "name": "linear-board",
-  "version": "0.5.1",
+  "version": "0.5.3",
   "description": "Open an interactive Linear issue board in Codex to check, filter, and update issues.",
   "license": "MIT",
   "skills": "./skills/",

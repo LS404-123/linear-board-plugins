@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "linear-board",
   "displayName": "Linear Board",
-  "version": "0.5.1",
+  "version": "0.5.3",
   "description": "Interactive Linear issue board in Antigravity with project switching, filters, and display controls.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

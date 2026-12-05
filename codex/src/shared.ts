@@ -148,4 +148,47 @@ export function sortStates(states: LinearState[]): LinearState[] {
     return a.position - b.position;
   });
 }
-export const BOARD_VERSION = '0.5.1';
+export interface UpdateHostStatus {
+  installed: boolean;
+  version: string | null;
+  repoVersion: string | null;
+  outOfSync: boolean;
+  pointsElsewhere?: boolean;
+}
+
+export interface UpdateStatus {
+  supported: boolean;
+  hasUpdate: boolean;
+  repoDir: string | null;
+  branch: string | null;
+  currentVersion: string;
+  remoteVersion: string | null;
+  localCommit: string | null;
+  remoteCommit: string | null;
+  behindCount: number;
+  aheadCount: number;
+  latestSubject: string | null;
+  isDirty: boolean;
+  localOutOfSync: boolean;
+  hosts: {
+    antigravity: UpdateHostStatus;
+    codex: UpdateHostStatus;
+  };
+  checkedAt: string;
+  error?: string;
+}
+
+export interface UpdateApplyResult {
+  ok: boolean;
+  pulled: boolean;
+  previousCommit: string | null;
+  newCommit: string | null;
+  updatedHosts: Array<'antigravity' | 'codex'>;
+  skippedHosts: string[];
+  antigravityRefreshed: boolean;
+  needsReopen: boolean;
+  message: string;
+  status?: UpdateStatus;
+}
+
+export const BOARD_VERSION = '0.5.3';

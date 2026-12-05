@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { accessSync, constants, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from 'node:fs';
+import { accessSync, constants, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { delimiter, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -63,6 +63,18 @@ function sameOrNewer(installedVersion, requestedVersion) {
     if (difference !== 0) return difference > 0;
   }
   return !installed[4];
+}
+
+function writeRepoPointer() {
+  if (!existsSync(join(root, '.git'))) return;
+  const pointer = JSON.stringify({ repoDir: resolve(root), updatedAt: new Date().toISOString() }, null, 2) + '\n';
+  const userConfigDir = join(homedir(), '.config', 'linear-board');
+  mkdirSync(userConfigDir, { recursive: true });
+  writeFileSync(join(userConfigDir, 'repo-source.json'), pointer, 'utf8');
+  const agyTarget = join(homedir(), '.gemini', 'config', 'plugins', 'linear-board');
+  if (existsSync(agyTarget)) {
+    writeFileSync(join(agyTarget, 'repo-source.json'), pointer, 'utf8');
+  }
 }
 
 function manifestVersion(relativePath) {
@@ -165,3 +177,4 @@ for (const host of [
 
 if (!install) console.log('執行 node install.mjs --install，為偵測到嘅平台安裝。');
 else if (!codex && !agy && !antigravityApp) process.exitCode = 1;
+else writeRepoPointer();

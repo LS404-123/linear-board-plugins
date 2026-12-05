@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const serverBundlePath = path.join(rootDir, 'dist', 'server.mjs');
 
-const { createLinearClient, resolveApiKey } = await import(
+const { createBoardUpdater, createLinearClient, loadAppHtml, resolveApiKey } = await import(
   `file:///${serverBundlePath.replace(/\\/g, '/')}`
 );
 
@@ -310,7 +312,7 @@ test('stdio MCP server exposes MCP App entrypoints, UI resource, and auth fallba
       ['aux_pane', 'global'],
     );
 
-    for (const appTool of ['board_fetch', 'issue_detail', 'issue_update', 'issue_create', 'comment_create']) {
+    for (const appTool of ['board_fetch', 'issue_detail', 'issue_update', 'issue_create', 'comment_create', 'update_check', 'update_apply']) {
       const t = tools.find((item) => item.name === appTool);
       assert.ok(t, `Missing tool ${appTool}`);
       assert.deepEqual(t._meta?.ui?.visibility, ['app']);
@@ -333,5 +335,122 @@ test('stdio MCP server exposes MCP App entrypoints, UI resource, and auth fallba
   } finally {
     proc.kill();
     assert.equal(stderr.join(''), '');
+  }
+});
+
+test('loadAppHtml reloads when file mtime changes', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lb-html-'));
+  const htmlFile = path.join(tmpDir, 'app.html');
+  try {
+    fs.writeFileSync(htmlFile, '<html>v1</html>', 'utf8');
+    assert.equal(await loadAppHtml(htmlFile), '<html>v1</html>');
+
+    fs.writeFileSync(htmlFile, '<html>v2</html>', 'utf8');
+    const future = new Date(Date.now() + 5_000);
+    fs.utimesSync(htmlFile, future, future);
+    assert.equal(await loadAppHtml(htmlFile), '<html>v2</html>');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('createBoardUpdater detects behind commits, blocks dirty pull, and syncs clean pull in-place', async () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'lb-updater-'));
+  const bareDir = path.join(tmpRoot, 'remote.git');
+  const seedDir = path.join(tmpRoot, 'seed');
+  const localRepo = path.join(tmpRoot, 'local');
+  const installedAgy = path.join(tmpRoot, 'installed-agy');
+  const userConfig = path.join(tmpRoot, 'user-config');
+
+  const git = (cwd, args) =>
+    execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', windowsHide: true });
+
+  const writeFixture = (dir, version, htmlBody) => {
+    fs.mkdirSync(path.join(dir, 'antigravity', 'dist'), { recursive: true });
+    fs.mkdirSync(path.join(dir, 'codex', '.codex-plugin'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, 'antigravity', 'plugin.json'),
+      JSON.stringify({ name: 'linear-board', version }),
+      'utf8',
+    );
+    fs.writeFileSync(path.join(dir, 'antigravity', 'dist', 'app.html'), htmlBody, 'utf8');
+    fs.writeFileSync(path.join(dir, 'antigravity', 'dist', 'server.mjs'), `// ${version}`, 'utf8');
+    fs.writeFileSync(
+      path.join(dir, 'codex', '.codex-plugin', 'plugin.json'),
+      JSON.stringify({ name: 'linear-board', version }),
+      'utf8',
+    );
+  };
+
+  try {
+    fs.mkdirSync(bareDir, { recursive: true });
+    git(bareDir, ['init', '--bare', '-b', 'main']);
+
+    fs.mkdirSync(seedDir, { recursive: true });
+    git(seedDir, ['init', '-b', 'main']);
+    git(seedDir, ['config', 'user.email', 'test@example.com']);
+    git(seedDir, ['config', 'user.name', 'Test']);
+    writeFixture(seedDir, '0.5.1', '<html>0.5.1</html>');
+    git(seedDir, ['add', '.']);
+    git(seedDir, ['commit', '-m', 'chore: initial v0.5.1']);
+    git(seedDir, ['remote', 'add', 'origin', bareDir]);
+    git(seedDir, ['push', '-u', 'origin', 'main']);
+
+    execFileSync('git', ['clone', '-b', 'main', bareDir, localRepo], {
+      encoding: 'utf8',
+      windowsHide: true,
+    });
+    fs.mkdirSync(path.join(installedAgy, 'dist'), { recursive: true });
+    fs.cpSync(path.join(localRepo, 'antigravity'), installedAgy, { recursive: true });
+
+    // Push a newer commit from seed -> origin/main
+    writeFixture(seedDir, '0.5.3', '<html>0.5.3</html>');
+    git(seedDir, ['add', '.']);
+    git(seedDir, ['commit', '-m', 'feat: release v0.5.3']);
+    git(seedDir, ['push', 'origin', 'main']);
+
+    const updater = createBoardUpdater({
+      host: 'antigravity',
+      currentVersion: '0.5.1',
+      moduleDir: path.join(installedAgy, 'dist'),
+      repoDir: localRepo,
+      antigravityDir: installedAgy,
+      userConfigDir: userConfig,
+      codexCommand: null,
+      cooldownMs: 0,
+    });
+
+    const status = await updater.checkForUpdate({ force: true });
+    assert.equal(status.supported, true);
+    assert.equal(status.hasUpdate, true);
+    assert.equal(status.behindCount, 1);
+    assert.equal(status.remoteVersion, '0.5.3');
+    assert.equal(status.latestSubject, 'feat: release v0.5.3');
+
+    // Dirty tree must block pull without touching uncommitted edits
+    const dirtyFile = path.join(localRepo, 'uncommitted.txt');
+    fs.writeFileSync(dirtyFile, 'keep me', 'utf8');
+    const blocked = await updater.applyUpdate();
+    assert.equal(blocked.ok, false);
+    assert.equal(blocked.pulled, false);
+    assert.match(blocked.message, /Uncommitted local edits/);
+    assert.equal(fs.readFileSync(dirtyFile, 'utf8'), 'keep me');
+
+    // Clean tree -> fast-forward pull + in-place Antigravity sync + repo-source.json pointer
+    fs.rmSync(dirtyFile);
+    const applied = await updater.applyUpdate();
+    assert.equal(applied.ok, true);
+    assert.equal(applied.pulled, true);
+    assert.deepEqual(applied.updatedHosts, ['antigravity']);
+    assert.equal(fs.readFileSync(path.join(installedAgy, 'dist', 'app.html'), 'utf8'), '<html>0.5.3</html>');
+    assert.equal(JSON.parse(fs.readFileSync(path.join(installedAgy, 'plugin.json'), 'utf8')).version, '0.5.3');
+    assert.equal(
+      JSON.parse(fs.readFileSync(path.join(installedAgy, 'repo-source.json'), 'utf8')).repoDir,
+      path.resolve(localRepo),
+    );
+    assert.equal(applied.status?.hasUpdate, false);
+    assert.equal(applied.status?.behindCount, 0);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });

@@ -8,10 +8,10 @@ var __export = (target, all) => {
 // src/server.ts
 import { realpathSync } from "node:fs";
 import fs from "node:fs/promises";
-import path from "node:path";
+import path2 from "node:path";
 import { fileURLToPath } from "node:url";
 
-// node_modules/zod/v4/classic/external.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -274,7 +274,7 @@ __export(external_exports, {
   xor: () => xor
 });
 
-// node_modules/zod/v4/core/index.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -591,7 +591,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 
-// node_modules/zod/v4/core/util.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -828,10 +828,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path2) {
-  if (!path2)
+function getElementAtPath(obj, path3) {
+  if (!path3)
     return obj;
-  return path2.reduce((acc, key) => acc?.[key], obj);
+  return path3.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -1171,11 +1171,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path2, issues) {
+function prefixIssues(path3, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path2);
+    iss.path.unshift(path3);
     return iss;
   });
 }
@@ -1447,7 +1447,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// node_modules/zod/v4/core/core.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/core.js
 var _a;
 var NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
@@ -1569,7 +1569,7 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// node_modules/zod/v4/core/errors.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -1637,16 +1637,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error63, path2 = []) => {
+  const processError = (error63, path3 = []) => {
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path2, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path2, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path2, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
       } else {
-        const fullpath = [...path2, ...issue2.path];
+        const fullpath = [...path3, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -1685,17 +1685,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error63, path2 = []) => {
+  const processError = (error63, path3 = []) => {
     var _a3;
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path2, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path2, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path2, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
       } else {
-        const fullpath = [...path2, ...issue2.path];
+        const fullpath = [...path3, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -1734,8 +1734,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path2 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path2) {
+  const path3 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path3) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -1761,7 +1761,7 @@ function prettifyError(error62) {
   return lines.join("\n");
 }
 
-// node_modules/zod/v4/core/parse.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -1921,7 +1921,7 @@ var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
 };
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync($ZodRealError);
 
-// node_modules/zod/v4/core/regexes.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -2093,7 +2093,7 @@ var sha512_hex = /^[0-9a-fA-F]{128}$/;
 var sha512_base64 = /* @__PURE__ */ fixedBase64(86, "==");
 var sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// node_modules/zod/v4/core/checks.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a3;
   inst._zod ?? (inst._zod = {});
@@ -2569,7 +2569,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// node_modules/zod/v4/core/doc.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args = [], closed = {}) {
     this.content = [];
@@ -2610,14 +2610,14 @@ ${content.join("\n")}
   }
 };
 
-// node_modules/zod/v4/core/versions.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// node_modules/zod/v4/core/schemas.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a3;
   inst ?? (inst = {});
@@ -5059,7 +5059,7 @@ function handleRefineResult(result, payload, input2, inst) {
   }
 }
 
-// node_modules/zod/v4/core/memoizer.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -5336,7 +5336,7 @@ function isBackEdge(ctx, value) {
   return backEdges !== void 0 && isRef(value) && backEdges.has(value);
 }
 
-// node_modules/zod/v4/locales/index.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -5404,7 +5404,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 
-// node_modules/zod/v4/locales/ar.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ar.js
 var error = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0641", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
@@ -5516,7 +5516,7 @@ function ar_default() {
   };
 }
 
-// node_modules/zod/v4/locales/az.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/az.js
 var error2 = () => {
   const Sizable = {
     string: { unit: "simvol", verb: "olmal\u0131d\u0131r" },
@@ -5627,7 +5627,7 @@ function az_default() {
   };
 }
 
-// node_modules/zod/v4/locales/be.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -5796,7 +5796,7 @@ function be_default() {
   };
 }
 
-// node_modules/zod/v4/locales/bg.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/bg.js
 var error4 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
@@ -5922,7 +5922,7 @@ function bg_default() {
   };
 }
 
-// node_modules/zod/v4/locales/bn.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/bn.js
 var error5 = () => {
   const Sizable = {
     string: { unit: "\u0985\u0995\u09CD\u09B7\u09B0", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" },
@@ -6036,7 +6036,7 @@ function bn_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ca.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ca.js
 var error6 = () => {
   const Sizable = {
     string: { unit: "car\xE0cters", verb: "contenir" },
@@ -6150,7 +6150,7 @@ function ca_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ckb.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ckb.js
 var error7 = () => {
   const Sizable = {
     string: { unit: "\u067E\u06CC\u062A", verb: "\u0628\u06CE\u062A" },
@@ -6283,7 +6283,7 @@ function ckb_default() {
   };
 }
 
-// node_modules/zod/v4/locales/cs.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/cs.js
 var error8 = () => {
   const Sizable = {
     string: { unit: "znak\u016F", verb: "m\xEDt" },
@@ -6400,7 +6400,7 @@ function cs_default() {
   };
 }
 
-// node_modules/zod/v4/locales/da.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/da.js
 var error9 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "havde" },
@@ -6521,7 +6521,7 @@ function da_default() {
   };
 }
 
-// node_modules/zod/v4/locales/de.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/de.js
 var error10 = () => {
   const Sizable = {
     string: { unit: "Zeichen", verb: "zu haben" },
@@ -6635,7 +6635,7 @@ function de_default() {
   };
 }
 
-// node_modules/zod/v4/locales/el.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/el.js
 var error11 = () => {
   const Sizable = {
     string: { unit: "\u03C7\u03B1\u03C1\u03B1\u03BA\u03C4\u03AE\u03C1\u03B5\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
@@ -6748,7 +6748,7 @@ function el_default() {
   };
 }
 
-// node_modules/zod/v4/locales/en.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/en.js
 var error12 = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -6873,7 +6873,7 @@ function en_default() {
   };
 }
 
-// node_modules/zod/v4/locales/eo.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/eo.js
 var error13 = () => {
   const Sizable = {
     string: { unit: "karaktrojn", verb: "havi" },
@@ -6988,7 +6988,7 @@ function eo_default() {
   };
 }
 
-// node_modules/zod/v4/locales/es.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/es.js
 var error14 = () => {
   const Sizable = {
     string: { unit: "caracteres", verb: "tener" },
@@ -7125,7 +7125,7 @@ function es_default() {
   };
 }
 
-// node_modules/zod/v4/locales/fa.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/fa.js
 var error15 = () => {
   const Sizable = {
     string: { unit: "\u06A9\u0627\u0631\u0627\u06A9\u062A\u0631", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
@@ -7245,7 +7245,7 @@ function fa_default() {
   };
 }
 
-// node_modules/zod/v4/locales/fi.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/fi.js
 var error16 = () => {
   const Sizable = {
     string: { unit: "merkki\xE4", subject: "merkkijonon" },
@@ -7363,7 +7363,7 @@ function fi_default() {
   };
 }
 
-// node_modules/zod/v4/locales/fr.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/fr.js
 var error17 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -7493,7 +7493,7 @@ function fr_default() {
   };
 }
 
-// node_modules/zod/v4/locales/fr-CA.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/fr-CA.js
 var error18 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -7606,7 +7606,7 @@ function fr_CA_default() {
   };
 }
 
-// node_modules/zod/v4/locales/gu.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/gu.js
 var error19 = () => {
   const Sizable = {
     string: { unit: "\u0A85\u0A95\u0ACD\u0AB7\u0AB0", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" },
@@ -7720,7 +7720,7 @@ function gu_default() {
   };
 }
 
-// node_modules/zod/v4/locales/he.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/he.js
 var error20 = () => {
   const TypeNames = {
     string: { label: "\u05DE\u05D7\u05E8\u05D5\u05D6\u05EA", gender: "f" },
@@ -7922,7 +7922,7 @@ function he_default() {
   };
 }
 
-// node_modules/zod/v4/locales/hi.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/hi.js
 var error21 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" },
@@ -8034,7 +8034,7 @@ function hi_default() {
   };
 }
 
-// node_modules/zod/v4/locales/hr.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/hr.js
 var error22 = () => {
   const Sizable = {
     string: { unit: "znakova", verb: "imati" },
@@ -8161,7 +8161,7 @@ function hr_default() {
   };
 }
 
-// node_modules/zod/v4/locales/hu.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/hu.js
 var error23 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "legyen" },
@@ -8275,7 +8275,7 @@ function hu_default() {
   };
 }
 
-// node_modules/zod/v4/locales/hy.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count, one, many) {
   return Math.abs(count) === 1 ? one : many;
 }
@@ -8434,7 +8434,7 @@ function hy_default() {
   };
 }
 
-// node_modules/zod/v4/locales/id.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/id.js
 var error25 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "memiliki" },
@@ -8546,7 +8546,7 @@ function id_default() {
   };
 }
 
-// node_modules/zod/v4/locales/is.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/is.js
 var error26 = () => {
   const Sizable = {
     string: { unit: "stafi", verb: "a\xF0 hafa" },
@@ -8661,7 +8661,7 @@ function is_default() {
   };
 }
 
-// node_modules/zod/v4/locales/it.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/it.js
 var error27 = () => {
   const Sizable = {
     string: { unit: "caratteri", verb: "avere" },
@@ -8775,7 +8775,7 @@ function it_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ja.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ja.js
 var error28 = () => {
   const Sizable = {
     string: { unit: "\u6587\u5B57", verb: "\u3067\u3042\u308B" },
@@ -8888,7 +8888,7 @@ function ja_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ka.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ka.js
 var error29 = () => {
   const Sizable = {
     string: { unit: "\u10E1\u10D8\u10DB\u10D1\u10DD\u10DA\u10DD", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
@@ -9006,7 +9006,7 @@ function ka_default() {
   };
 }
 
-// node_modules/zod/v4/locales/km.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/km.js
 var error30 = () => {
   const Sizable = {
     string: { unit: "\u178F\u17BD\u17A2\u1780\u17D2\u179F\u179A", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
@@ -9122,12 +9122,12 @@ function km_default() {
   };
 }
 
-// node_modules/zod/v4/locales/kh.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 
-// node_modules/zod/v4/locales/kn.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/kn.js
 var error31 = () => {
   const Sizable = {
     string: { unit: "\u0C85\u0C95\u0CCD\u0CB7\u0CB0\u0C97\u0CB3\u0CC1", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" },
@@ -9243,7 +9243,7 @@ function kn_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ko.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ko.js
 var error32 = () => {
   const Sizable = {
     string: { unit: "\uBB38\uC790", verb: "to have" },
@@ -9360,7 +9360,7 @@ function ko_default() {
   };
 }
 
-// node_modules/zod/v4/locales/lt.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/lt.js
 var capitalizeFirstCharacter = (text) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
@@ -9568,7 +9568,7 @@ function lt_default() {
   };
 }
 
-// node_modules/zod/v4/locales/mk.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/mk.js
 var error34 = () => {
   const Sizable = {
     string: { unit: "\u0437\u043D\u0430\u0446\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
@@ -9683,7 +9683,7 @@ function mk_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ms.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ms.js
 var error35 = () => {
   const Sizable = {
     string: { unit: "aksara", verb: "mempunyai" },
@@ -9796,7 +9796,7 @@ function ms_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ne.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ne.js
 var error36 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" },
@@ -9908,7 +9908,7 @@ function ne_default() {
   };
 }
 
-// node_modules/zod/v4/locales/nl.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/nl.js
 var error37 = () => {
   const Sizable = {
     string: { unit: "tekens", verb: "heeft" },
@@ -10024,7 +10024,7 @@ function nl_default() {
   };
 }
 
-// node_modules/zod/v4/locales/nn.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/nn.js
 var error38 = () => {
   const Sizable = {
     string: { unit: "teikn", verb: "\xE5 ha" },
@@ -10138,7 +10138,7 @@ function nn_default() {
   };
 }
 
-// node_modules/zod/v4/locales/no.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/no.js
 var error39 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "\xE5 ha" },
@@ -10252,7 +10252,7 @@ function no_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ota.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ota.js
 var error40 = () => {
   const Sizable = {
     string: { unit: "harf", verb: "olmal\u0131d\u0131r" },
@@ -10367,7 +10367,7 @@ function ota_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ps.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ps.js
 var error41 = () => {
   const Sizable = {
     string: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
@@ -10487,7 +10487,7 @@ function ps_default() {
   };
 }
 
-// node_modules/zod/v4/locales/pl.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/pl.js
 var error42 = () => {
   const Sizable = {
     string: { unit: "znak\xF3w", verb: "mie\u0107" },
@@ -10602,7 +10602,7 @@ function pl_default() {
   };
 }
 
-// node_modules/zod/v4/locales/pt.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/pt.js
 var error43 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -10746,7 +10746,7 @@ function pt_default() {
   };
 }
 
-// node_modules/zod/v4/locales/pt-BR.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/pt-BR.js
 var error44 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -10891,7 +10891,7 @@ function pt_BR_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ro.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ro.js
 var error45 = () => {
   const Sizable = {
     string: { unit: "caractere", verb: "s\u0103 aib\u0103" },
@@ -11014,7 +11014,7 @@ function ro_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ru.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -11183,7 +11183,7 @@ function ru_default() {
   };
 }
 
-// node_modules/zod/v4/locales/sk.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/sk.js
 var error47 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "ma\u0165" },
@@ -11300,7 +11300,7 @@ function sk_default() {
   };
 }
 
-// node_modules/zod/v4/locales/sl.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/sl.js
 var error48 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "imeti" },
@@ -11415,7 +11415,7 @@ function sl_default() {
   };
 }
 
-// node_modules/zod/v4/locales/sv.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/sv.js
 var error49 = () => {
   const Sizable = {
     string: { unit: "tecken", verb: "att ha" },
@@ -11531,7 +11531,7 @@ function sv_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ta.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ta.js
 var error50 = () => {
   const Sizable = {
     string: { unit: "\u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
@@ -11647,7 +11647,7 @@ function ta_default() {
   };
 }
 
-// node_modules/zod/v4/locales/tg.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/tg.js
 var error51 = () => {
   const Sizable = {
     string: { unit: "\u0430\u043B\u043E\u043C\u0430\u0442", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" },
@@ -11764,7 +11764,7 @@ function tg_default() {
   };
 }
 
-// node_modules/zod/v4/locales/th.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/th.js
 var error52 = () => {
   const Sizable = {
     string: { unit: "\u0E15\u0E31\u0E27\u0E2D\u0E31\u0E01\u0E29\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
@@ -11880,7 +11880,7 @@ function th_default() {
   };
 }
 
-// node_modules/zod/v4/locales/tk.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/tk.js
 var error53 = () => {
   const Sizable = {
     string: { unit: "simwol", verb: "bolmaly" },
@@ -11988,7 +11988,7 @@ function tk_default() {
   };
 }
 
-// node_modules/zod/v4/locales/tr.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/tr.js
 var error54 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "olmal\u0131" },
@@ -12099,7 +12099,7 @@ function tr_default() {
   };
 }
 
-// node_modules/zod/v4/locales/uk.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/uk.js
 var error55 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
@@ -12213,12 +12213,12 @@ function uk_default() {
   };
 }
 
-// node_modules/zod/v4/locales/ua.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 
-// node_modules/zod/v4/locales/ur.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/ur.js
 var error56 = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0648\u0641", verb: "\u06C1\u0648\u0646\u0627" },
@@ -12334,7 +12334,7 @@ function ur_default() {
   };
 }
 
-// node_modules/zod/v4/locales/uz.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/uz.js
 var error57 = () => {
   const Sizable = {
     string: { unit: "belgi", verb: "bo\u2018lishi kerak" },
@@ -12448,7 +12448,7 @@ function uz_default() {
   };
 }
 
-// node_modules/zod/v4/locales/vi.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/vi.js
 var error58 = () => {
   const Sizable = {
     string: { unit: "k\xFD t\u1EF1", verb: "c\xF3" },
@@ -12562,7 +12562,7 @@ function vi_default() {
   };
 }
 
-// node_modules/zod/v4/locales/zh-CN.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/zh-CN.js
 var error59 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u7B26", verb: "\u5305\u542B" },
@@ -12677,7 +12677,7 @@ function zh_CN_default() {
   };
 }
 
-// node_modules/zod/v4/locales/zh-TW.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/zh-TW.js
 var error60 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u5143", verb: "\u64C1\u6709" },
@@ -12790,7 +12790,7 @@ function zh_TW_default() {
   };
 }
 
-// node_modules/zod/v4/locales/yo.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/locales/yo.js
 var error61 = () => {
   const Sizable = {
     string: { unit: "\xE0mi", verb: "n\xED" },
@@ -12903,7 +12903,7 @@ function yo_default() {
   };
 }
 
-// node_modules/zod/v4/core/registries.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/registries.js
 var _a2;
 var $output = /* @__PURE__ */ Symbol("ZodOutput");
 var $input = /* @__PURE__ */ Symbol("ZodInput");
@@ -12953,7 +12953,7 @@ function registry() {
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// node_modules/zod/v4/core/compile.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/compile.js
 var INVALID = /* @__PURE__ */ Symbol.for("zod.compile.invalid");
 var FALLBACK_FLAG = /* @__PURE__ */ Symbol.for("zod.compile.fallback");
 var ZodCompileAsyncError = class extends Error {
@@ -14563,7 +14563,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
   return accessor;
 }
 
-// node_modules/zod/v4/core/api.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -15622,7 +15622,7 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
   return inst;
 }
 
-// node_modules/zod/v4/core/to-json-schema.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -16152,7 +16152,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   return finalize(ctx, schema);
 };
 
-// node_modules/zod/v4/core/json-schema-processors.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === void 0 || value > agg[key])
     agg[key] = value;
@@ -16900,7 +16900,7 @@ function toJSONSchema(input2, params) {
   return finalize(ctx, input2);
 }
 
-// node_modules/zod/v4/core/json-schema-generator.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator = class {
   /** @deprecated Access via ctx instead */
   get metadataRegistry() {
@@ -16978,10 +16978,10 @@ var JSONSchemaGenerator = class {
   }
 };
 
-// node_modules/zod/v4/core/json-schema.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 
-// node_modules/zod/v4/classic/schemas.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny,
@@ -17162,7 +17162,7 @@ __export(schemas_exports2, {
   xor: () => xor
 });
 
-// node_modules/zod/v4/classic/checks.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -17197,7 +17197,7 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 
-// node_modules/zod/v4/classic/errors.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -17243,7 +17243,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, void 0
   Parent: Error
 });
 
-// node_modules/zod/v4/classic/parse.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse2 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -17257,7 +17257,7 @@ var safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// node_modules/zod/v4/classic/schemas.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default());
@@ -18722,7 +18722,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// node_modules/zod/v4/classic/compat.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/compat.js
 var ZodIssueCode = {
   invalid_type: "invalid_type",
   too_big: "too_big",
@@ -18748,7 +18748,7 @@ var ZodFirstPartyTypeKind;
 /* @__PURE__ */ (function(ZodFirstPartyTypeKind2) {
 })(ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {}));
 
-// node_modules/zod/v4/classic/iso.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -18773,7 +18773,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// node_modules/zod/v4/classic/from-json-schema.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/from-json-schema.js
 var z = {
   ...schemas_exports2,
   ...checks_exports2,
@@ -18873,13 +18873,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path2 = ref.slice(1).split("/").filter(Boolean);
-  if (path2.length === 0) {
+  const path3 = ref.slice(1).split("/").filter(Boolean);
+  if (path3.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path2[0] === defsKey) {
-    const key = path2[1] === void 0 ? void 0 : decodeJSONPointerSegment(path2[1]);
+  if (path3[0] === defsKey) {
+    const key = path3[1] === void 0 ? void 0 : decodeJSONPointerSegment(path3[1]);
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -19506,7 +19506,7 @@ function fromJSONSchema(schema, params) {
   return convertSchema(normalized, ctx);
 }
 
-// node_modules/zod/v4/core/visit.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/core/visit.js
 var RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
@@ -19661,7 +19661,7 @@ function visit(schema, fnOrHandlers) {
   return run(schema);
 }
 
-// node_modules/zod/v4/classic/deep-partial.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s) => s.partial(),
@@ -19673,7 +19673,7 @@ function deepPartial(schema) {
   });
 }
 
-// node_modules/zod/v4/classic/in-out.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks) {
   if (!checks?.length)
     return side;
@@ -19703,7 +19703,7 @@ function output(schema) {
   });
 }
 
-// node_modules/zod/v4/classic/coerce.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/zod/v4/classic/coerce.js
 var coerce_exports = {};
 __export(coerce_exports, {
   bigint: () => bigint3,
@@ -19728,7 +19728,7 @@ function date4(params) {
   return _coercedDate(ZodDate, params);
 }
 
-// node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs
 var __create = Object.create;
 var __defProp2 = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -19768,7 +19768,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   enumerable: true
 }) : target, mod));
 
-// node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs
 var DRAFT_2020_12_URIS = /* @__PURE__ */ new Set(["https://json-schema.org/draft/2020-12/schema", "http://json-schema.org/draft/2020-12/schema"]);
 var DRAFT_2019_09_URIS = /* @__PURE__ */ new Set(["https://json-schema.org/draft/2019-09/schema", "http://json-schema.org/draft/2019-09/schema"]);
 var DRAFT_07_URIS = /* @__PURE__ */ new Set(["https://json-schema.org/draft-07/schema", "http://json-schema.org/draft-07/schema"]);
@@ -19785,7 +19785,7 @@ function declaredDialect(schema, remedy) {
   throw new Error(`JSON Schema declares an unsupported dialect ("$schema": "${schema.$schema.slice(0, 200)}"). The default validator supports JSON Schema 2020-12, 2019-09, draft-07, and draft-06; ${remedy}`);
 }
 
-// node_modules/@modelcontextprotocol/core/dist/schemas-DscsoNZN.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/core/dist/schemas-DscsoNZN.mjs
 var LATEST_PROTOCOL_VERSION = "2025-11-25";
 var SUPPORTED_PROTOCOL_VERSIONS = [
   LATEST_PROTOCOL_VERSION,
@@ -20574,7 +20574,7 @@ var ServerResultSchema = union([
   SubscriptionsListenResultSchema
 ]);
 
-// node_modules/@modelcontextprotocol/core/dist/auth-UMQCo-ad.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/core/dist/auth-UMQCo-ad.mjs
 var SafeUrlSchema = url().superRefine((val, ctx) => {
   if (!URL.canParse(val)) {
     ctx.addIssue({
@@ -20728,7 +20728,7 @@ var OAuthTokenRevocationRequestSchema = object({
   token_type_hint: string2().optional()
 }).strip();
 
-// node_modules/@modelcontextprotocol/server/dist/src-DdvbAHrR.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/server/dist/src-DdvbAHrR.mjs
 var BRANDS = /* @__PURE__ */ Symbol.for("mcp.sdk.errorBrands");
 function stampErrorBrands(instance, ctor) {
   const brands = /* @__PURE__ */ new Set();
@@ -23364,9 +23364,9 @@ var rev2026Codec = {
     });
     const parsed = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(meta3);
     if (!parsed.success) for (const issue2 of parsed.error.issues) {
-      const path2 = issue2.path.map(String);
-      const key = path2.length > 0 ? path2.join(".") : "_meta";
-      if (path2.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing")) continue;
+      const path3 = issue2.path.map(String);
+      const key = path3.length > 0 ? path3.join(".") : "_meta";
+      if (path3.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing")) continue;
       issues.push({
         key,
         problem: issue2.message
@@ -23693,17 +23693,17 @@ function scanXMcpHeaderDeclarations(inputSchema) {
   const declarations = [];
   const seenLower = /* @__PURE__ */ new Map();
   let numberFault;
-  const visit2 = (node2, path2, reachable) => {
+  const visit2 = (node2, path3, reachable) => {
     if (node2 === null || typeof node2 !== "object") return void 0;
     const schema = node2;
     if (X_MCP_HEADER_KEY in schema) {
-      if (!reachable || path2.length === 0) return `${pathName(path2)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
+      if (!reachable || path3.length === 0) return `${pathName(path3)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
       const raw = schema[X_MCP_HEADER_KEY];
-      if (typeof raw !== "string" || raw.length === 0) return `${pathName(path2)}: x-mcp-header MUST be a non-empty string`;
-      if (!RFC9110_TOKEN.test(raw)) return `${pathName(path2)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
+      if (typeof raw !== "string" || raw.length === 0) return `${pathName(path3)}: x-mcp-header MUST be a non-empty string`;
+      if (!RFC9110_TOKEN.test(raw)) return `${pathName(path3)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
       const type = typeof schema.type === "string" ? schema.type : void 0;
       if (type === void 0 || !PERMITTED_X_MCP_HEADER_TYPES.has(type)) {
-        const fault$1 = `${pathName(path2)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
+        const fault$1 = `${pathName(path3)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
         if (type !== "number") return fault$1;
         numberFault ??= fault$1;
       }
@@ -23712,14 +23712,14 @@ function scanXMcpHeaderDeclarations(inputSchema) {
       if (prior !== void 0) return `x-mcp-header '${raw}' is not case-insensitively unique (also declared as '${prior}')`;
       seenLower.set(lower, raw);
       declarations.push({
-        path: path2,
+        path: path3,
         headerName: raw,
         type
       });
     }
     const properties = schema.properties;
     if (properties !== null && typeof properties === "object") for (const [key, child] of Object.entries(properties)) {
-      const fault$1 = visit2(child, [...path2, key], reachable);
+      const fault$1 = visit2(child, [...path3, key], reachable);
       if (fault$1 !== void 0) return fault$1;
     }
     for (const k of NON_REACHABLE_SUBSCHEMA_KEYWORDS) {
@@ -23727,7 +23727,7 @@ function scanXMcpHeaderDeclarations(inputSchema) {
       if (sub === void 0) continue;
       const branches = Array.isArray(sub) ? sub : sub !== null && typeof sub === "object" && OBJECT_VALUED_SUBSCHEMA_KEYWORDS.has(k) ? Object.values(sub) : [sub];
       for (const branch of branches) {
-        const fault$1 = visit2(branch, [...path2, `<${k}>`], false);
+        const fault$1 = visit2(branch, [...path3, `<${k}>`], false);
         if (fault$1 !== void 0) return fault$1;
       }
     }
@@ -23772,8 +23772,8 @@ var OBJECT_VALUED_SUBSCHEMA_KEYWORDS = /* @__PURE__ */ new Set([
   "$defs",
   "definitions"
 ]);
-function pathName(path2) {
-  return path2.length === 0 ? "<root>" : path2.join(".");
+function pathName(path3) {
+  return path3.length === 0 ? "<root>" : path3.join(".");
 }
 var HEADER_MISMATCH_ERROR_CODE = -32020;
 var INBOUND_VALIDATION_LADDER = [
@@ -24065,7 +24065,7 @@ var PROPERTY_KEYS_BY_TYPE = {
   array: shapeKeys([UntitledMultiSelectEnumSchemaSchema, TitledMultiSelectEnumSchemaSchema])
 };
 var SUPPORTED_STRING_FORMATS = new Set(StringSchemaSchema.shape.format.unwrap().options);
-function walkProperty(node2, path2, vendor, unsupported) {
+function walkProperty(node2, path3, vendor, unsupported) {
   if (!isJsonObject(node2)) return node2;
   const allowedKeys = typeof node2.type === "string" && Object.hasOwn(PROPERTY_KEYS_BY_TYPE, node2.type) ? PROPERTY_KEYS_BY_TYPE[node2.type] : void 0;
   if (allowedKeys === void 0) return node2;
@@ -24073,8 +24073,8 @@ function walkProperty(node2, path2, vendor, unsupported) {
   for (const [key, value] of Object.entries(node2)) if (allowedKeys.has(key) || isAnnotationOnlyJsonSchemaKeyword(key)) pruned[key] = value;
   else if (key === "pattern" && node2.type === "string" && typeof node2.format === "string") {
     if (!SUPPORTED_STRING_FORMATS.has(node2.format)) pruned[key] = value;
-    else if (typeof value !== "string" || !isLibraryFormatPattern(node2.format, value, vendor)) unsupported.push(`${path2}.${key}`);
-  } else unsupported.push(`${path2}.${key}`);
+    else if (typeof value !== "string" || !isLibraryFormatPattern(node2.format, value, vendor)) unsupported.push(`${path3}.${key}`);
+  } else unsupported.push(`${path3}.${key}`);
   return pruned;
 }
 function walkRequestedSchema(converted, vendor) {
@@ -24091,11 +24091,11 @@ function describeUnsupportedProperties(pruned, fallback) {
   const offenders = Object.entries(pruned.properties).filter(([, node2]) => !parseSchema(PrimitiveSchemaDefinitionSchema, node2).success).map(([name]) => `properties.${name}`);
   return offenders.length > 0 ? offenders.join(", ") : fallback;
 }
-function findDroppedConstraintPaths(original, parsed, path2 = "") {
-  if (Array.isArray(original) && Array.isArray(parsed)) return original.flatMap((item, index) => findDroppedConstraintPaths(item, parsed[index], `${path2}[${index}]`));
+function findDroppedConstraintPaths(original, parsed, path3 = "") {
+  if (Array.isArray(original) && Array.isArray(parsed)) return original.flatMap((item, index) => findDroppedConstraintPaths(item, parsed[index], `${path3}[${index}]`));
   if (!isJsonObject(original) || !isJsonObject(parsed)) return [];
   return Object.entries(original).flatMap(([key, value]) => {
-    const childPath = path2 ? `${path2}.${key}` : key;
+    const childPath = path3 ? `${path3}.${key}` : key;
     if (!Object.prototype.hasOwnProperty.call(parsed, key)) return isAnnotationOnlyJsonSchemaKeyword(key) ? [] : [childPath];
     return findDroppedConstraintPaths(value, parsed[key], childPath);
   });
@@ -25399,7 +25399,7 @@ function normalizeRawShapeSchema(schema) {
   return schema;
 }
 
-// node_modules/@modelcontextprotocol/server/dist/ajvProvider-DyjnscPj.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/server/dist/ajvProvider-DyjnscPj.mjs
 var require_code$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.regexpCode = exports.getEsmExportName = exports.getProperty = exports.safeStringify = exports.stringify = exports.strConcat = exports.addCodeArg = exports.str = exports._ = exports.nil = exports._Code = exports.Name = exports.IDENTIFIER = exports._CodeOrName = void 0;
@@ -25780,9 +25780,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       const rhs = this.rhs === void 0 ? "" : ` = ${this.rhs}`;
       return `${varKind} ${this.name}${rhs};` + _n;
     }
-    optimizeNames(names, constants) {
+    optimizeNames(names, constants2) {
       if (!names[this.name.str]) return;
-      if (this.rhs) this.rhs = optimizeExpr(this.rhs, names, constants);
+      if (this.rhs) this.rhs = optimizeExpr(this.rhs, names, constants2);
       return this;
     }
     get names() {
@@ -25799,9 +25799,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     render({ _n }) {
       return `${this.lhs} = ${this.rhs};` + _n;
     }
-    optimizeNames(names, constants) {
+    optimizeNames(names, constants2) {
       if (this.lhs instanceof code_1.Name && !names[this.lhs.str] && !this.sideEffects) return;
-      this.rhs = optimizeExpr(this.rhs, names, constants);
+      this.rhs = optimizeExpr(this.rhs, names, constants2);
       return this;
     }
     get names() {
@@ -25860,8 +25860,8 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     optimizeNodes() {
       return `${this.code}` ? this : void 0;
     }
-    optimizeNames(names, constants) {
-      this.code = optimizeExpr(this.code, names, constants);
+    optimizeNames(names, constants2) {
+      this.code = optimizeExpr(this.code, names, constants2);
       return this;
     }
     get names() {
@@ -25887,12 +25887,12 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       }
       return nodes.length > 0 ? this : void 0;
     }
-    optimizeNames(names, constants) {
+    optimizeNames(names, constants2) {
       const { nodes } = this;
       let i = nodes.length;
       while (i--) {
         const n = nodes[i];
-        if (n.optimizeNames(names, constants)) continue;
+        if (n.optimizeNames(names, constants2)) continue;
         subtractNames(names, n.names);
         nodes.splice(i, 1);
       }
@@ -25939,11 +25939,11 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (cond === false || !this.nodes.length) return void 0;
       return this;
     }
-    optimizeNames(names, constants) {
+    optimizeNames(names, constants2) {
       var _a3;
-      this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants);
-      if (!(super.optimizeNames(names, constants) || this.else)) return;
-      this.condition = optimizeExpr(this.condition, names, constants);
+      this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants2);
+      if (!(super.optimizeNames(names, constants2) || this.else)) return;
+      this.condition = optimizeExpr(this.condition, names, constants2);
       return this;
     }
     get names() {
@@ -25965,9 +25965,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     render(opts) {
       return `for(${this.iteration})` + super.render(opts);
     }
-    optimizeNames(names, constants) {
-      if (!super.optimizeNames(names, constants)) return;
-      this.iteration = optimizeExpr(this.iteration, names, constants);
+    optimizeNames(names, constants2) {
+      if (!super.optimizeNames(names, constants2)) return;
+      this.iteration = optimizeExpr(this.iteration, names, constants2);
       return this;
     }
     get names() {
@@ -26002,9 +26002,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     render(opts) {
       return `for(${this.varKind} ${this.name} ${this.loop} ${this.iterable})` + super.render(opts);
     }
-    optimizeNames(names, constants) {
-      if (!super.optimizeNames(names, constants)) return;
-      this.iterable = optimizeExpr(this.iterable, names, constants);
+    optimizeNames(names, constants2) {
+      if (!super.optimizeNames(names, constants2)) return;
+      this.iterable = optimizeExpr(this.iterable, names, constants2);
       return this;
     }
     get names() {
@@ -26043,11 +26043,11 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       (_b = this.finally) === null || _b === void 0 || _b.optimizeNodes();
       return this;
     }
-    optimizeNames(names, constants) {
+    optimizeNames(names, constants2) {
       var _a3, _b;
-      super.optimizeNames(names, constants);
-      (_a3 = this.catch) === null || _a3 === void 0 || _a3.optimizeNames(names, constants);
-      (_b = this.finally) === null || _b === void 0 || _b.optimizeNames(names, constants);
+      super.optimizeNames(names, constants2);
+      (_a3 = this.catch) === null || _a3 === void 0 || _a3.optimizeNames(names, constants2);
+      (_b = this.finally) === null || _b === void 0 || _b.optimizeNames(names, constants2);
       return this;
     }
     get names() {
@@ -26296,7 +26296,7 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
   function addExprNames(names, from) {
     return from instanceof code_1._CodeOrName ? addNames(names, from.names) : names;
   }
-  function optimizeExpr(expr, names, constants) {
+  function optimizeExpr(expr, names, constants2) {
     if (expr instanceof code_1.Name) return replaceName(expr);
     if (!canOptimize(expr)) return expr;
     return new code_1._Code(expr._items.reduce((items, c) => {
@@ -26306,13 +26306,13 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       return items;
     }, []));
     function replaceName(n) {
-      const c = constants[n.str];
+      const c = constants2[n.str];
       if (c === void 0 || names[n.str] !== 1) return n;
       delete names[n.str];
       return c;
     }
     function canOptimize(e) {
-      return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants[c.str] !== void 0);
+      return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants2[c.str] !== void 0);
     }
   }
   function subtractNames(names, from) {
@@ -28236,8 +28236,8 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     for (let i = 0; i < str.length; i++) if (str[i] === token) ind++;
     return ind;
   }
-  function removeDotSegments(path2) {
-    let input2 = path2;
+  function removeDotSegments(path3) {
+    let input2 = path3;
     const output2 = [];
     let nextSlash = -1;
     let len = 0;
@@ -28575,8 +28575,8 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     }
     if (wsComponent.resourceName) {
       const queryIndex = wsComponent.resourceName.indexOf("?");
-      const path2 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-      wsComponent.path = path2 && path2 !== "/" ? path2 : void 0;
+      const path3 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+      wsComponent.path = path3 && path3 !== "/" ? path3 : void 0;
       wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
       wsComponent.resourceName = void 0;
     }
@@ -32762,10 +32762,10 @@ var AjvJsonSchemaValidator = class {
 };
 var Ajv = import_ajv.Ajv;
 
-// node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs
 import process2 from "node:process";
 
-// node_modules/@modelcontextprotocol/server/dist/mcp-oHn3ureC.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/server/dist/mcp-oHn3ureC.mjs
 var COMPLETABLE_SYMBOL = /* @__PURE__ */ Symbol.for("mcp.completable");
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
@@ -34430,7 +34430,7 @@ function unwrapOptionalSchema(schema) {
   return schema.def?.innerType ?? schema;
 }
 
-// node_modules/@modelcontextprotocol/server/dist/listenRouter-Bartj63y.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/server/dist/listenRouter-Bartj63y.mjs
 function listenFilterAccepts(filter, event) {
   switch (event.kind) {
     case "tools_list_changed":
@@ -34616,10 +34616,10 @@ function notificationToServerEvent(method, uri) {
   }
 }
 
-// node_modules/@modelcontextprotocol/server/dist/index.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 
-// node_modules/@modelcontextprotocol/server/dist/stdio.mjs
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/server/dist/stdio.mjs
 var swallowsErrorsAfterClose = /* @__PURE__ */ Symbol("swallowsErrorsAfterClose");
 var StdioServerTransport = class {
   _readBuffer;
@@ -35117,7 +35117,7 @@ function toError(value) {
   return value instanceof Error ? value : new Error(String(value));
 }
 
-// node_modules/@modelcontextprotocol/ext-apps/dist/src/server/index.js
+// C:/Users/LS404/.gemini/antigravity/scratch/linear-board/node_modules/@modelcontextprotocol/ext-apps/dist/src/server/index.js
 var D = "ui/resourceUri";
 var L = "text/html;profile=mcp-app";
 function j(B, Q, F, V) {
@@ -35146,7 +35146,7 @@ function sortStates(states) {
     return a.position - b.position;
   });
 }
-var BOARD_VERSION = "0.5.1";
+var BOARD_VERSION = "0.5.3";
 
 // src/linear.ts
 var LINEAR_GRAPHQL_URL = "https://api.linear.app/graphql";
@@ -35750,19 +35750,624 @@ function createLinearClient(apiKeyProvider = () => resolveApiKey(), endpoint = L
   };
 }
 
+// ../shared/updater.ts
+import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+  accessSync,
+  constants,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync
+} from "node:fs";
+import { homedir } from "node:os";
+import path from "node:path";
+import { promisify } from "node:util";
+var execFileAsync = promisify(execFile);
+var MARKETPLACE_NAME = "local-linear-board";
+var CODEX_PLUGIN_ID = `linear-board@${MARKETPLACE_NAME}`;
+var CHECK_COOLDOWN_MS = 5 * 6e4;
+var GIT_TIMEOUT_MS = 15e3;
+var CODEX_TIMEOUT_MS = 45e3;
+var WINDOWS = process.platform === "win32";
+function normalizedPath(p) {
+  const resolved = path.resolve(p);
+  return WINDOWS ? resolved.replace(/^\\\\\?\\UNC\\/i, "\\\\").replace(/^\\\\\?\\/, "").toLowerCase() : resolved;
+}
+function readJsonSafe(filePath) {
+  try {
+    return JSON.parse(readFileSync(filePath, "utf8"));
+  } catch {
+    return null;
+  }
+}
+function fileSha256(filePath) {
+  try {
+    return createHash("sha256").update(readFileSync(filePath)).digest("hex");
+  } catch {
+    return null;
+  }
+}
+function distFilesDiffer(repoDistDir, installedDistDir) {
+  for (const name of ["app.html", "server.mjs"]) {
+    const repoHash = fileSha256(path.join(repoDistDir, name));
+    if (!repoHash) continue;
+    const installedHash = fileSha256(path.join(installedDistDir, name));
+    if (installedHash !== repoHash) return true;
+  }
+  return false;
+}
+function isValidLinearBoardRepo(dir) {
+  return existsSync(path.join(dir, ".git")) && existsSync(path.join(dir, "antigravity", "plugin.json")) && existsSync(path.join(dir, "codex", ".codex-plugin", "plugin.json"));
+}
+function findExecutable(name, extraPaths = []) {
+  const binary = WINDOWS ? `${name}.exe` : name;
+  const pathDirs = (process.env.PATH ?? "").split(path.delimiter).map((dir) => dir.replace(/^"|"$/g, "")).filter((dir) => path.isAbsolute(dir));
+  for (const candidate of [...extraPaths, ...pathDirs.map((dir) => path.join(dir, binary))]) {
+    try {
+      accessSync(candidate, constants.X_OK);
+      return candidate;
+    } catch {
+    }
+  }
+  return null;
+}
+async function resolveCodexExecutable(explicit) {
+  if (explicit !== void 0) return explicit;
+  const localAppData = process.env.LOCALAPPDATA;
+  const extraPaths = [];
+  if (WINDOWS && localAppData) {
+    extraPaths.push(path.join(localAppData, "Programs", "OpenAI", "Codex", "bin", "codex.exe"));
+  }
+  const direct = findExecutable("codex", extraPaths);
+  if (direct) return direct;
+  if (!WINDOWS) return null;
+  const powershell = path.join(
+    process.env.SystemRoot ?? "C:\\Windows",
+    "System32",
+    "WindowsPowerShell",
+    "v1.0",
+    "powershell.exe"
+  );
+  try {
+    const { stdout } = await execFileAsync(
+      powershell,
+      [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        '$p = Get-AppxPackage -Name OpenAI.Codex | Sort-Object Version -Descending | Select-Object -First 1; if ($p) { Join-Path $p.InstallLocation "app/resources/codex.exe" }'
+      ],
+      { windowsHide: true, timeout: 5e3, encoding: "utf8" }
+    );
+    const found = stdout.trim();
+    if (found && existsSync(found)) return found;
+  } catch {
+  }
+  return null;
+}
+async function runExec(command, args, options = {}) {
+  return execFileAsync(command, args, {
+    cwd: options.cwd ?? homedir(),
+    timeout: options.timeout ?? GIT_TIMEOUT_MS,
+    windowsHide: true,
+    encoding: "utf8",
+    maxBuffer: 8 * 1024 * 1024
+  });
+}
+async function runCodexJson(codexBin, args) {
+  const { stdout } = await runExec(codexBin, args, { timeout: CODEX_TIMEOUT_MS });
+  return JSON.parse(stdout);
+}
+function getDefaultUserConfigDir() {
+  return path.join(homedir(), ".config", "linear-board");
+}
+function getDefaultAntigravityDir() {
+  return path.join(homedir(), ".gemini", "config", "plugins", "linear-board");
+}
+function saveRepoSourcePointer(repoDir, antigravityDir = getDefaultAntigravityDir(), userConfigDir = getDefaultUserConfigDir()) {
+  const payload = JSON.stringify(
+    { repoDir: path.resolve(repoDir), updatedAt: (/* @__PURE__ */ new Date()).toISOString() },
+    null,
+    2
+  ) + "\n";
+  try {
+    mkdirSync(userConfigDir, { recursive: true });
+    writeFileSync(path.join(userConfigDir, "repo-source.json"), payload, "utf8");
+  } catch {
+  }
+  if (existsSync(antigravityDir)) {
+    try {
+      writeFileSync(path.join(antigravityDir, "repo-source.json"), payload, "utf8");
+    } catch {
+    }
+  }
+}
+async function discoverRepoDir(options) {
+  const candidates = [];
+  if (options.repoDir) candidates.push(options.repoDir);
+  if (process.env.LINEAR_BOARD_REPO) candidates.push(process.env.LINEAR_BOARD_REPO);
+  let cursor = path.resolve(options.moduleDir);
+  for (let i = 0; i < 6; i++) {
+    candidates.push(cursor);
+    const parent = path.dirname(cursor);
+    if (parent === cursor) break;
+    cursor = parent;
+  }
+  const pluginRoot = path.resolve(options.moduleDir, "..");
+  const pluginPointer = readJsonSafe(path.join(pluginRoot, "repo-source.json"));
+  if (pluginPointer?.repoDir) candidates.push(pluginPointer.repoDir);
+  const userConfigDir = options.userConfigDir ?? getDefaultUserConfigDir();
+  const userPointer = readJsonSafe(path.join(userConfigDir, "repo-source.json"));
+  if (userPointer?.repoDir) candidates.push(userPointer.repoDir);
+  for (const candidate of candidates) {
+    if (candidate && isValidLinearBoardRepo(candidate)) {
+      return path.resolve(candidate);
+    }
+  }
+  const codexBin = await resolveCodexExecutable(options.codexCommand);
+  if (codexBin) {
+    try {
+      const result = await runCodexJson(codexBin, [
+        "plugin",
+        "marketplace",
+        "list",
+        "--json"
+      ]);
+      const market = result.marketplaces?.find((m) => m.name === MARKETPLACE_NAME);
+      if (market?.root && isValidLinearBoardRepo(market.root)) {
+        return path.resolve(market.root);
+      }
+    } catch {
+    }
+  }
+  return null;
+}
+function readManifestVersion(filePath) {
+  const data = readJsonSafe(filePath);
+  return typeof data?.version === "string" ? data.version : null;
+}
+function inspectAntigravityHost(repoDir, antigravityDir) {
+  const repoRoot = path.join(repoDir, "antigravity");
+  const repoVersion = readManifestVersion(path.join(repoRoot, "plugin.json"));
+  const installedVersion = readManifestVersion(path.join(antigravityDir, "plugin.json"));
+  const installed = installedVersion !== null;
+  if (!installed) {
+    return { installed: false, version: null, repoVersion, outOfSync: false };
+  }
+  const outOfSync = installedVersion !== repoVersion || distFilesDiffer(path.join(repoRoot, "dist"), path.join(antigravityDir, "dist"));
+  return { installed: true, version: installedVersion, repoVersion, outOfSync };
+}
+async function inspectCodexHost(repoDir, codexBin) {
+  const repoRoot = path.join(repoDir, "codex");
+  const repoVersion = readManifestVersion(path.join(repoRoot, ".codex-plugin", "plugin.json"));
+  if (!codexBin) {
+    return { installed: false, version: null, repoVersion, outOfSync: false };
+  }
+  try {
+    const [listData, marketData] = await Promise.all([
+      runCodexJson(codexBin, ["plugin", "list", "--json"]),
+      runCodexJson(codexBin, [
+        "plugin",
+        "marketplace",
+        "list",
+        "--json"
+      ])
+    ]);
+    const installed = listData.installed?.find((entry) => entry.pluginId === CODEX_PLUGIN_ID);
+    const market = marketData.marketplaces?.find((entry) => entry.name === MARKETPLACE_NAME);
+    const pointsElsewhere = Boolean(
+      market?.root && normalizedPath(market.root) !== normalizedPath(repoDir)
+    );
+    if (!installed) {
+      return {
+        installed: false,
+        version: null,
+        repoVersion,
+        outOfSync: pointsElsewhere,
+        pointsElsewhere
+      };
+    }
+    const installedVersion = installed.version ?? null;
+    let distOutOfSync = false;
+    if (installedVersion) {
+      const cacheDist = path.join(
+        homedir(),
+        ".codex",
+        "plugins",
+        "cache",
+        MARKETPLACE_NAME,
+        "linear-board",
+        installedVersion,
+        "dist"
+      );
+      if (existsSync(cacheDist)) {
+        distOutOfSync = distFilesDiffer(path.join(repoRoot, "dist"), cacheDist);
+      }
+    }
+    const outOfSync = pointsElsewhere || installedVersion !== repoVersion || distOutOfSync;
+    return {
+      installed: true,
+      version: installedVersion,
+      repoVersion,
+      outOfSync,
+      pointsElsewhere
+    };
+  } catch {
+    return { installed: false, version: null, repoVersion, outOfSync: false };
+  }
+}
+function syncAntigravityPluginInPlace(repoDir, antigravityDir = getDefaultAntigravityDir(), userConfigDir = getDefaultUserConfigDir()) {
+  const sourceDir = path.join(repoDir, "antigravity");
+  mkdirSync(antigravityDir, { recursive: true });
+  for (const file2 of ["plugin.json", "mcp_config.json", "README.md"]) {
+    const src = path.join(sourceDir, file2);
+    if (existsSync(src)) {
+      cpSync(src, path.join(antigravityDir, file2), { force: true });
+    }
+  }
+  for (const dir of ["assets", "skills", "dist"]) {
+    const src = path.join(sourceDir, dir);
+    if (existsSync(src)) {
+      cpSync(src, path.join(antigravityDir, dir), { recursive: true, force: true });
+    }
+  }
+  saveRepoSourcePointer(repoDir, antigravityDir, userConfigDir);
+}
+async function tryRefreshAntigravityMcp() {
+  const address = process.env.ANTIGRAVITY_LS_ADDRESS;
+  const csrfToken = process.env.ANTIGRAVITY_CSRF_TOKEN;
+  if (!address || !csrfToken) return false;
+  try {
+    const response = await fetch(
+      `http://${address}/exa.language_server_pb.LanguageServerService/RefreshMcpServers`,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-codeium-csrf-token": csrfToken
+        },
+        body: JSON.stringify({ serverName: "linear-board_board" }),
+        signal: AbortSignal.timeout(3e3)
+      }
+    );
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+async function syncCodexPlugin(codexBin, repoDir) {
+  const repoVersion = readManifestVersion(path.join(repoDir, "codex", ".codex-plugin", "plugin.json"));
+  const [listData, marketData] = await Promise.all([
+    runCodexJson(codexBin, ["plugin", "list", "--json"]),
+    runCodexJson(codexBin, [
+      "plugin",
+      "marketplace",
+      "list",
+      "--json"
+    ])
+  ]);
+  const installed = listData.installed?.find((entry) => entry.pluginId === CODEX_PLUGIN_ID);
+  const market = marketData.marketplaces?.find((entry) => entry.name === MARKETPLACE_NAME);
+  const pointsElsewhere = Boolean(
+    market?.root && normalizedPath(market.root) !== normalizedPath(repoDir)
+  );
+  const releaseCacheCwd = () => {
+    try {
+      const cacheRoot = normalizedPath(path.join(homedir(), ".codex", "plugins", "cache"));
+      if (normalizedPath(process.cwd()).startsWith(cacheRoot)) {
+        process.chdir(homedir());
+      }
+    } catch {
+    }
+  };
+  if (pointsElsewhere) {
+    releaseCacheCwd();
+    if (installed) {
+      await runCodexJson(codexBin, ["plugin", "remove", CODEX_PLUGIN_ID, "--json"]);
+    }
+    await runCodexJson(codexBin, ["plugin", "marketplace", "remove", MARKETPLACE_NAME, "--json"]);
+    await runCodexJson(codexBin, ["plugin", "marketplace", "add", repoDir, "--json"]);
+    await runCodexJson(codexBin, ["plugin", "add", CODEX_PLUGIN_ID, "--json"]);
+  } else {
+    if (!market) {
+      await runCodexJson(codexBin, ["plugin", "marketplace", "add", repoDir, "--json"]);
+    }
+    if (installed && installed.version === repoVersion) {
+      releaseCacheCwd();
+      await runCodexJson(codexBin, ["plugin", "remove", CODEX_PLUGIN_ID, "--json"]);
+    }
+    await runCodexJson(codexBin, ["plugin", "add", CODEX_PLUGIN_ID, "--json"]);
+  }
+  const after = await runCodexJson(codexBin, [
+    "plugin",
+    "list",
+    "--json"
+  ]);
+  const added = after.installed?.find((entry) => entry.pluginId === CODEX_PLUGIN_ID);
+  if (!added || repoVersion && added.version !== repoVersion) {
+    throw new Error(
+      `Codex plugin version mismatch after update (expected ${repoVersion ?? "unknown"}, got ${added?.version ?? "none"}).`
+    );
+  }
+}
+function createBoardUpdater(options) {
+  const remote = options.remote ?? "origin";
+  const targetBranch = options.branch ?? "main";
+  const antigravityDir = options.antigravityDir ?? getDefaultAntigravityDir();
+  const userConfigDir = options.userConfigDir ?? getDefaultUserConfigDir();
+  const cooldownMs = options.cooldownMs ?? CHECK_COOLDOWN_MS;
+  const gitBin = options.gitCommand ?? findExecutable("git") ?? "git";
+  let cachedCheck = null;
+  let applyInFlight = null;
+  async function git(repoDir, args) {
+    const { stdout } = await runExec(gitBin, ["-C", repoDir, ...args], {
+      cwd: repoDir,
+      timeout: GIT_TIMEOUT_MS
+    });
+    return stdout.trim();
+  }
+  async function checkForUpdate(params = {}) {
+    const now = Date.now();
+    if (!params.force && cachedCheck && !cachedCheck.status.error && now - cachedCheck.timestamp < cooldownMs) {
+      return cachedCheck.status;
+    }
+    const checkedAt = new Date(now).toISOString();
+    const repoDir = await discoverRepoDir({
+      repoDir: options.repoDir,
+      moduleDir: options.moduleDir,
+      userConfigDir,
+      codexCommand: options.codexCommand
+    });
+    const emptyHost = {
+      installed: false,
+      version: null,
+      repoVersion: null,
+      outOfSync: false
+    };
+    if (!repoDir) {
+      const unsupported = {
+        supported: false,
+        hasUpdate: false,
+        repoDir: null,
+        branch: null,
+        currentVersion: options.currentVersion,
+        remoteVersion: null,
+        localCommit: null,
+        remoteCommit: null,
+        behindCount: 0,
+        aheadCount: 0,
+        latestSubject: null,
+        isDirty: false,
+        localOutOfSync: false,
+        hosts: { antigravity: emptyHost, codex: emptyHost },
+        checkedAt,
+        error: "Local Linear Board Git repository not found. Run install.mjs or deploy.mjs once to link it."
+      };
+      return unsupported;
+    }
+    let fetchError;
+    try {
+      await git(repoDir, ["fetch", remote, targetBranch, "--quiet"]);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      fetchError = `Git fetch failed: ${msg.split("\n")[0]}`;
+    }
+    const remoteRef = `${remote}/${targetBranch}`;
+    let branch = null;
+    let localCommit = null;
+    let remoteCommit = null;
+    let aheadCount = 0;
+    let behindCount = 0;
+    let latestSubject = null;
+    let isDirty = false;
+    let remoteVersion = null;
+    try {
+      branch = await git(repoDir, ["rev-parse", "--abbrev-ref", "HEAD"]);
+      localCommit = await git(repoDir, ["rev-parse", "--short", "HEAD"]);
+      const porcelain = await git(repoDir, ["status", "--porcelain"]);
+      isDirty = porcelain.length > 0;
+    } catch (err) {
+      fetchError ??= err instanceof Error ? err.message : String(err);
+    }
+    try {
+      remoteCommit = await git(repoDir, ["rev-parse", "--short", remoteRef]);
+      const counts = await git(repoDir, ["rev-list", "--left-right", "--count", `HEAD...${remoteRef}`]);
+      const [aheadStr, behindStr] = counts.split(/\s+/);
+      aheadCount = Number(aheadStr) || 0;
+      behindCount = Number(behindStr) || 0;
+      latestSubject = await git(repoDir, ["log", "-1", "--format=%s", remoteRef]);
+      const manifestRel = options.host === "codex" ? "codex/.codex-plugin/plugin.json" : "antigravity/plugin.json";
+      const manifestRaw = await git(repoDir, ["show", `${remoteRef}:${manifestRel}`]);
+      const parsed = JSON.parse(manifestRaw);
+      remoteVersion = typeof parsed.version === "string" ? parsed.version : null;
+    } catch {
+    }
+    const codexBin = await resolveCodexExecutable(options.codexCommand);
+    const antigravityStatus = inspectAntigravityHost(repoDir, antigravityDir);
+    const codexStatus = await inspectCodexHost(repoDir, codexBin);
+    const hostRepoVersion = options.host === "codex" ? codexStatus.repoVersion : antigravityStatus.repoVersion;
+    const localOutOfSync = antigravityStatus.outOfSync || codexStatus.outOfSync;
+    const hasUpdate = behindCount > 0 || localOutOfSync;
+    const status = {
+      supported: true,
+      hasUpdate,
+      repoDir,
+      branch,
+      currentVersion: options.currentVersion,
+      remoteVersion: remoteVersion ?? hostRepoVersion,
+      localCommit,
+      remoteCommit,
+      behindCount,
+      aheadCount,
+      latestSubject,
+      isDirty,
+      localOutOfSync,
+      hosts: {
+        antigravity: antigravityStatus,
+        codex: codexStatus
+      },
+      checkedAt,
+      error: fetchError
+    };
+    cachedCheck = { status, timestamp: Date.now() };
+    return status;
+  }
+  async function applyUpdate() {
+    if (applyInFlight) return applyInFlight;
+    applyInFlight = (async () => {
+      const before = await checkForUpdate({ force: true });
+      if (!before.supported || !before.repoDir) {
+        return {
+          ok: false,
+          pulled: false,
+          previousCommit: null,
+          newCommit: null,
+          updatedHosts: [],
+          skippedHosts: [],
+          antigravityRefreshed: false,
+          needsReopen: false,
+          message: before.error ?? "Local Linear Board Git repository not found.",
+          status: before
+        };
+      }
+      const repoDir = before.repoDir;
+      let pulled = false;
+      if (before.behindCount > 0) {
+        if (before.branch !== targetBranch) {
+          return {
+            ok: false,
+            pulled: false,
+            previousCommit: before.localCommit,
+            newCommit: before.localCommit,
+            updatedHosts: [],
+            skippedHosts: [],
+            antigravityRefreshed: false,
+            needsReopen: false,
+            message: `Current branch is "${before.branch ?? "detached"}". Switch to "${targetBranch}" before pulling updates.`,
+            status: before
+          };
+        }
+        if (before.isDirty) {
+          return {
+            ok: false,
+            pulled: false,
+            previousCommit: before.localCommit,
+            newCommit: before.localCommit,
+            updatedHosts: [],
+            skippedHosts: [],
+            antigravityRefreshed: false,
+            needsReopen: false,
+            message: `Uncommitted local edits detected in ${repoDir}. Commit or stash them before pulling from GitHub.`,
+            status: before
+          };
+        }
+        try {
+          await git(repoDir, ["pull", "--ff-only", remote, targetBranch]);
+          pulled = true;
+        } catch (err) {
+          const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
+          return {
+            ok: false,
+            pulled: false,
+            previousCommit: before.localCommit,
+            newCommit: before.localCommit,
+            updatedHosts: [],
+            skippedHosts: [],
+            antigravityRefreshed: false,
+            needsReopen: false,
+            message: `Fast-forward pull failed: ${reason}`,
+            status: before
+          };
+        }
+      }
+      const updatedHosts = [];
+      const skippedHosts = [];
+      let antigravityRefreshed = false;
+      if (options.host === "antigravity" || before.hosts.antigravity.installed) {
+        try {
+          syncAntigravityPluginInPlace(repoDir, antigravityDir, userConfigDir);
+          updatedHosts.push("antigravity");
+          antigravityRefreshed = await tryRefreshAntigravityMcp();
+        } catch (err) {
+          const reason = err instanceof Error ? err.message : String(err);
+          skippedHosts.push(`Antigravity (${reason})`);
+        }
+      } else {
+        skippedHosts.push("Antigravity (not installed)");
+      }
+      const codexBin = await resolveCodexExecutable(options.codexCommand);
+      if (codexBin) {
+        try {
+          await syncCodexPlugin(codexBin, repoDir);
+          saveRepoSourcePointer(repoDir, antigravityDir, userConfigDir);
+          updatedHosts.push("codex");
+        } catch (err) {
+          const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
+          skippedHosts.push(`Codex (${reason})`);
+        }
+      } else if (options.host === "codex") {
+        skippedHosts.push("Codex (codex CLI not found)");
+      }
+      cachedCheck = null;
+      const after = await checkForUpdate({ force: true });
+      const ok = updatedHosts.length > 0;
+      const hostLabel = updatedHosts.map((h) => h === "antigravity" ? "Antigravity" : "Codex").join(" & ");
+      const parts = [];
+      if (pulled && after.localCommit) {
+        parts.push(`Pulled ${after.localCommit}`);
+      }
+      if (hostLabel) {
+        parts.push(`Updated ${hostLabel}`);
+      }
+      if (skippedHosts.length > 0) {
+        parts.push(`Skipped: ${skippedHosts.join(", ")}`);
+      }
+      if (ok) {
+        parts.push("Reopen Linear Board to load the latest UI.");
+      }
+      return {
+        ok,
+        pulled,
+        previousCommit: before.localCommit,
+        newCommit: after.localCommit,
+        updatedHosts,
+        skippedHosts,
+        antigravityRefreshed,
+        needsReopen: ok,
+        message: parts.join(" \xB7 ") || "No targets updated.",
+        status: after
+      };
+    })();
+    try {
+      return await applyInFlight;
+    } finally {
+      applyInFlight = null;
+    }
+  }
+  return {
+    checkForUpdate,
+    applyUpdate
+  };
+}
+
 // src/server.ts
 var APP_URI = "ui://linear-board/app.html";
-var __dirname = path.dirname(fileURLToPath(import.meta.url));
-var DEFAULT_HTML_PATH = path.resolve(__dirname, "app.html");
+var __dirname = path2.dirname(fileURLToPath(import.meta.url));
+var DEFAULT_HTML_PATH = path2.resolve(__dirname, "app.html");
 var cachedHtml = null;
-async function loadAppHtml() {
-  if (process.env.LINEAR_BOARD_HTML) {
-    return fs.readFile(process.env.LINEAR_BOARD_HTML, "utf-8");
+async function loadAppHtml(htmlPath = process.env.LINEAR_BOARD_HTML ?? DEFAULT_HTML_PATH) {
+  const stat = await fs.stat(htmlPath);
+  if (!cachedHtml || cachedHtml.path !== htmlPath || cachedHtml.mtimeMs !== stat.mtimeMs) {
+    cachedHtml = {
+      path: htmlPath,
+      mtimeMs: stat.mtimeMs,
+      text: await fs.readFile(htmlPath, "utf-8")
+    };
   }
-  if (!cachedHtml) {
-    cachedHtml = await fs.readFile(DEFAULT_HTML_PATH, "utf-8");
-  }
-  return cachedHtml;
+  return cachedHtml.text;
 }
 function formatBoardSummaryText(board) {
   if (board.needsAuth) {
@@ -35963,6 +36568,11 @@ function createBoardServer(client = createLinearClient(), htmlLoader = loadAppHt
       };
     }
   );
+  const updater = createBoardUpdater({
+    host: "antigravity",
+    currentVersion: BOARD_VERSION,
+    moduleDir: __dirname
+  });
   j(
     server,
     "comment_create",
@@ -35985,6 +36595,53 @@ function createBoardServer(client = createLinearClient(), htmlLoader = loadAppHt
       return {
         content: [{ type: "text", text: `Comment added (${comment.id})` }],
         structuredContent: { comment }
+      };
+    }
+  );
+  j(
+    server,
+    "update_check",
+    {
+      title: "Check Plugin Updates",
+      description: "App-only check for GitHub updates and local Antigravity/Codex sync status.",
+      inputSchema: external_exports.object({
+        force: external_exports.boolean().optional()
+      }),
+      _meta: {
+        ui: {
+          resourceUri: APP_URI,
+          visibility: ["app"]
+        }
+      }
+    },
+    async ({ force }) => {
+      const status = await updater.checkForUpdate({ force });
+      const summary = status.hasUpdate ? `Update available (${status.behindCount} behind, localOutOfSync=${status.localOutOfSync})` : `Up to date (${status.currentVersion})`;
+      return {
+        content: [{ type: "text", text: summary }],
+        structuredContent: status
+      };
+    }
+  );
+  j(
+    server,
+    "update_apply",
+    {
+      title: "Apply Plugin Update",
+      description: "App-only action to pull GitHub updates and sync Antigravity & Codex plugins.",
+      inputSchema: external_exports.object({}),
+      _meta: {
+        ui: {
+          resourceUri: APP_URI,
+          visibility: ["app"]
+        }
+      }
+    },
+    async () => {
+      const result = await updater.applyUpdate();
+      return {
+        content: [{ type: "text", text: result.message }],
+        structuredContent: result
       };
     }
   );
@@ -36012,6 +36669,7 @@ if (isMainModule()) {
 export {
   APP_URI,
   createBoardServer,
+  createBoardUpdater,
   createLinearClient,
   formatBoardSummaryText,
   loadAppHtml,

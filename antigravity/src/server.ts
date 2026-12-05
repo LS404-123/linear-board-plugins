@@ -13,22 +13,25 @@ import {
 import { createLinearClient, resolveApiKey } from './linear.js';
 import { BOARD_VERSION } from './shared.js';
 import type { BoardPayload } from './shared.js';
+import { createBoardUpdater } from '../../shared/updater.js';
 
-export { createLinearClient, resolveApiKey };
+export { createBoardUpdater, createLinearClient, resolveApiKey };
 export const APP_URI = 'ui://linear-board/app.html';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_HTML_PATH = path.resolve(__dirname, 'app.html');
-let cachedHtml: string | null = null;
+let cachedHtml: { path: string; mtimeMs: number; text: string } | null = null;
 
-export async function loadAppHtml(): Promise<string> {
-  if (process.env.LINEAR_BOARD_HTML) {
-    return fs.readFile(process.env.LINEAR_BOARD_HTML, 'utf-8');
+export async function loadAppHtml(htmlPath = process.env.LINEAR_BOARD_HTML ?? DEFAULT_HTML_PATH): Promise<string> {
+  const stat = await fs.stat(htmlPath);
+  if (!cachedHtml || cachedHtml.path !== htmlPath || cachedHtml.mtimeMs !== stat.mtimeMs) {
+    cachedHtml = {
+      path: htmlPath,
+      mtimeMs: stat.mtimeMs,
+      text: await fs.readFile(htmlPath, 'utf-8'),
+    };
   }
-  if (!cachedHtml) {
-    cachedHtml = await fs.readFile(DEFAULT_HTML_PATH, 'utf-8');
-  }
-  return cachedHtml;
+  return cachedHtml.text;
 }
 
 export function formatBoardSummaryText(board: BoardPayload): string {
@@ -264,6 +267,12 @@ export function createBoardServer(
     },
   );
 
+  const updater = createBoardUpdater({
+    host: 'antigravity',
+    currentVersion: BOARD_VERSION,
+    moduleDir: __dirname,
+  });
+
   registerAppTool(
     server,
     'comment_create',
@@ -286,6 +295,57 @@ export function createBoardServer(
       return {
         content: [{ type: 'text', text: `Comment added (${comment.id})` }],
         structuredContent: { comment } as Record<string, unknown>,
+      };
+    },
+  );
+
+  registerAppTool(
+    server,
+    'update_check',
+    {
+      title: 'Check Plugin Updates',
+      description: 'App-only check for GitHub updates and local Antigravity/Codex sync status.',
+      inputSchema: z.object({
+        force: z.boolean().optional(),
+      }),
+      _meta: {
+        ui: {
+          resourceUri: APP_URI,
+          visibility: ['app'],
+        },
+      },
+    },
+    async ({ force }) => {
+      const status = await updater.checkForUpdate({ force });
+      const summary = status.hasUpdate
+        ? `Update available (${status.behindCount} behind, localOutOfSync=${status.localOutOfSync})`
+        : `Up to date (${status.currentVersion})`;
+      return {
+        content: [{ type: 'text', text: summary }],
+        structuredContent: status as unknown as Record<string, unknown>,
+      };
+    },
+  );
+
+  registerAppTool(
+    server,
+    'update_apply',
+    {
+      title: 'Apply Plugin Update',
+      description: 'App-only action to pull GitHub updates and sync Antigravity & Codex plugins.',
+      inputSchema: z.object({}),
+      _meta: {
+        ui: {
+          resourceUri: APP_URI,
+          visibility: ['app'],
+        },
+      },
+    },
+    async () => {
+      const result = await updater.applyUpdate();
+      return {
+        content: [{ type: 'text', text: result.message }],
+        structuredContent: result as unknown as Record<string, unknown>,
       };
     },
   );
