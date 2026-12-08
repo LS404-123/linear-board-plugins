@@ -2,6 +2,8 @@
 
 同一個套件包含 **Codex** 同 **Antigravity App** 版。兩版都有第二行專案按鈕、浮動 Filters 同 Display，以及 Board／List 檢視。
 
+喺 **Filters → Hide sub-issues** 可以只顯示最上層議題。看板可見同閒置時，每分鐘會自動更新議題。
+
 **[下載 Linear Board 0.5.1](https://github.com/LS404-123/linear-board-plugins/releases/download/v0.5.1/Linear-Board-0.5.1.zip)** · [所有版本](https://github.com/LS404-123/linear-board-plugins/releases)
 
 ## Windows 自動安裝
@@ -26,5 +28,7 @@ Antigravity 版可用其原生安裝方法喺 macOS／Linux 安裝。Codex 版�
 ## 原始碼
 
 `codex/` 同 `antigravity/` 都有各自嘅原始碼、編譯檔同插件設定。要由原始碼重建，喺對應資料夾執行 `npm ci`、`npm run build` 同 `npm test`。
+
+喺專案根目錄執行 `node --test shared/boardRefresh.test.mjs` 可以測試定時更新同分頁。
 
 專案使用 [MIT 授權](LICENSE)。第三方授權見 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。

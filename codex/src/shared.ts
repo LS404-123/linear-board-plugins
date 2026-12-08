@@ -101,6 +101,7 @@ export interface BoardFilters {
   priority?: number;
   query?: string;
   includeCompleted?: boolean;
+  hideSubIssues?: boolean;
 }
 
 export interface BoardPayload {

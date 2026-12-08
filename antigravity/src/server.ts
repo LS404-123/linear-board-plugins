@@ -158,6 +158,7 @@ export function createBoardServer(
         query: z.string().optional(),
         includeCompleted: z.boolean().optional(),
         after: z.string().optional(),
+        hideSubIssues: z.boolean().optional(),
         forceRefresh: z.boolean().optional(),
       }),
       _meta: {

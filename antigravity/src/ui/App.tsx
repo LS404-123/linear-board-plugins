@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpCircle,
   ChevronLeft,
@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp, useHostStyles } from '@modelcontextprotocol/ext-apps/react';
+import { fetchBoardPages, startBoardAutoRefresh } from '../../../shared/boardRefresh.js';
 import type {
   BoardFilters,
   BoardPayload,
@@ -88,8 +89,8 @@ export function App() {
   const requestedSearchRef = useRef<Pick<BoardFilters, 'query'> | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const hasToolResultRef = useRef(false);
-  const requestSeqRef = useRef(0);
-  const activeFetchAbortRef = useRef<AbortController | null>(null);
+  const activeFetchRef = useRef<{ controller: AbortController; background: boolean } | null>(null);
+  const pendingMovesRef = useRef(0);
   const detailCacheRef = useRef<Map<string, LinearIssueDetail>>(new Map());
 
   const notify = useCallback(
@@ -108,6 +109,7 @@ export function App() {
     capabilities: {},
     onAppCreated: (createdApp) => {
       createdApp.ontoolinput = () => {
+        if (activeFetchRef.current?.background) activeFetchRef.current.controller.abort();
         setLoading(true);
       };
       createdApp.ontoolresult = (result) => {
@@ -144,27 +146,30 @@ export function App() {
     async (
       nextFilters: BoardFilters & { forceRefresh?: boolean },
       appendAfter?: string,
+      refreshIssueCount?: number,
     ) => {
       if (!app) return;
-      if (searchTimerRef.current !== null) window.clearTimeout(searchTimerRef.current);
-      requestedSearchRef.current = { query: nextFilters.query };
-      activeFetchAbortRef.current?.abort();
+      const background = refreshIssueCount !== undefined;
+      if (background && activeFetchRef.current) return;
+      activeFetchRef.current?.controller.abort();
       const controller = new AbortController();
-      activeFetchAbortRef.current = controller;
-      const seq = ++requestSeqRef.current;
+      activeFetchRef.current = { controller, background };
 
-      setRefreshing(true);
+      if (!background) {
+        if (searchTimerRef.current !== null) window.clearTimeout(searchTimerRef.current);
+        requestedSearchRef.current = { query: nextFilters.query };
+        setRefreshing(true);
+      }
       try {
-        const next = await callStructuredTool<BoardPayload>(
-          app,
-          'board_fetch',
-          {
-            ...nextFilters,
-            after: appendAfter,
+        const next = await fetchBoardPages(
+          (after) => {
+            controller.signal.throwIfAborted();
+            return callStructuredTool<BoardPayload>(app, 'board_fetch', { ...nextFilters, after }, controller.signal);
           },
-          controller.signal,
+          appendAfter,
+          refreshIssueCount,
         );
-        if (seq !== requestSeqRef.current) return;
+        if (controller.signal.aborted) return;
 
         setBoard((prev) => {
           if (appendAfter && prev) {
@@ -177,14 +182,17 @@ export function App() {
           }
           return next;
         });
-        setToast((prev) => (prev?.tone === 'error' ? null : prev));
+        if (!background) setToast((prev) => (prev?.tone === 'error' ? null : prev));
       } catch (err) {
-        if (isAbortError(err) || seq !== requestSeqRef.current) return;
+        if (background || controller.signal.aborted || isAbortError(err)) return;
         notify(err instanceof Error ? err.message : 'Refresh failed', 'error');
       } finally {
-        if (seq === requestSeqRef.current) {
-          setRefreshing(false);
-          setLoading(false);
+        if (activeFetchRef.current?.controller === controller) {
+          activeFetchRef.current = null;
+          if (!background) {
+            setRefreshing(false);
+            setLoading(false);
+          }
         }
       }
     },
@@ -200,7 +208,7 @@ export function App() {
     }, 800);
     return () => {
       window.clearTimeout(timer);
-      activeFetchAbortRef.current?.abort();
+      activeFetchRef.current?.controller.abort();
     };
   }, [app, fetchWithFilters]);
 
@@ -313,6 +321,21 @@ export function App() {
 
   const currentFilters: BoardFilters = board?.appliedFilters ?? {};
   const needsServerSearch = Boolean(board?.hasNextPage || currentFilters.query);
+  const canAutoRefresh = Boolean(board && !board.needsAuth && !loading && !connectError &&
+    !showKeySettings && !selectedIssue && createForStateId === null && !dragIssueId);
+  const autoRefresh = useEffectEvent(() => {
+    if (!canAutoRefresh || !board || document.hidden || pendingMovesRef.current > 0) return;
+    void fetchWithFilters(currentFilters, undefined, board.issues.length);
+  });
+
+  useEffect(() => {
+    if (!app || !canAutoRefresh) return;
+    const stop = startBoardAutoRefresh(() => autoRefresh());
+    return () => {
+      stop();
+      if (activeFetchRef.current?.background) activeFetchRef.current.controller.abort();
+    };
+  }, [app, canAutoRefresh]);
 
   const applyFilterPatch = useCallback(
     (patch: Partial<BoardFilters>) => {
@@ -444,6 +467,8 @@ export function App() {
     async (issue: LinearIssueSummary, targetState: LinearState) => {
       if (!app || issue.state.id === targetState.id) return;
       const previousState = issue.state;
+      if (activeFetchRef.current?.background) activeFetchRef.current.controller.abort();
+      pendingMovesRef.current += 1;
 
       setBoard((prev) =>
         prev
@@ -485,6 +510,8 @@ export function App() {
             : prev,
         );
         notify(err instanceof Error ? err.message : 'Failed to move issue', 'error');
+      } finally {
+        pendingMovesRef.current -= 1;
       }
     },
     [app, notify],
@@ -612,7 +639,8 @@ export function App() {
   const activeTeam = board?.teams.find((t) => t.id === board.activeTeamId);
   const viewerId = board?.viewer?.id;
   const filterCount = [currentFilters.stateId, currentFilters.assigneeId, currentFilters.labelId,
-    currentFilters.priority, currentFilters.cycleId].filter((value) => value !== undefined).length;
+    currentFilters.priority, currentFilters.cycleId, currentFilters.hideSubIssues || undefined]
+    .filter((value) => value !== undefined).length;
   const projectChoices = board?.projects ?? [];
   const assigneeChoices = new Map(board?.members.map((member) => [member.id, member]));
   if (board?.viewer) assigneeChoices.set(board.viewer.id, board.viewer);
@@ -877,10 +905,15 @@ export function App() {
                 </select>
               </label>
             )}
+            <label className="board-control board-control-check">
+              <input type="checkbox" checked={Boolean(currentFilters.hideSubIssues)} disabled={refreshing}
+                onChange={(e) => applyFilterPatch({ hideSubIssues: e.target.checked })} />
+              Hide sub-issues
+            </label>
             {filterCount > 0 && (
               <button type="button" className="btn btn-ghost" disabled={refreshing}
                 onClick={() => applyFilterPatch({ stateId: undefined, assigneeId: undefined, priority: undefined,
-                  labelId: undefined, cycleId: undefined })}>
+                  labelId: undefined, cycleId: undefined, hideSubIssues: undefined })}>
                 <X size={12} aria-hidden="true" /> Clear filters
               </button>
             )}

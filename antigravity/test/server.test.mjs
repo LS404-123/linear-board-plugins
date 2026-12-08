@@ -241,7 +241,7 @@ test('createLinearClient sorts states, scopes labels, and handles mutations', as
   const beforeSecond = calls.length;
   const filtered = await cachedClient.fetchBoard({
     team: 'ENG', projectId: 'project-1', stateId: 's-todo', labelId: 'label-1',
-    assigneeId: null, priority: 0, cycleId: 'cycle-1', after: 'cursor-2',
+    assigneeId: null, priority: 0, cycleId: 'cycle-1', hideSubIssues: true, after: 'cursor-2',
   });
   assert.equal(calls.length - beforeSecond, 1);
   assert.equal(calls.at(-1).variables.after, 'cursor-2');
@@ -253,10 +253,15 @@ test('createLinearClient sorts states, scopes labels, and handles mutations', as
     project: { id: { eq: 'project-1' } },
     cycle: { id: { eq: 'cycle-1' } },
     priority: { eq: 0 },
+    parent: { null: true },
   });
   assert.equal(filtered.appliedFilters.assigneeId, null);
   assert.equal(filtered.appliedFilters.labelId, 'label-1');
   assert.equal(filtered.appliedFilters.stateId, 's-todo');
+  assert.equal(filtered.appliedFilters.hideSubIssues, true);
+
+  await cachedClient.fetchBoard({ team: 'ENG', hideSubIssues: false });
+  assert.equal(calls.at(-1).variables.filter.parent, undefined);
 });
 
 test('createLinearClient returns needsAuth when API returns 401', async () => {
@@ -317,6 +322,9 @@ test('stdio MCP server exposes MCP App entrypoints, UI resource, and auth fallba
       assert.ok(t, `Missing tool ${appTool}`);
       assert.deepEqual(t._meta?.ui?.visibility, ['app']);
     }
+
+    const boardFetch = tools.find((tool) => tool.name === 'board_fetch');
+    assert.equal(boardFetch.inputSchema.properties.hideSubIssues?.type, 'boolean');
 
     const { resources } = await rpc.request('resources/list');
     const uiRes = resources.find((r) => r.uri === 'ui://linear-board/app.html');

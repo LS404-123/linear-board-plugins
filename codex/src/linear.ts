@@ -285,6 +285,9 @@ export function createLinearClient(
     if (typeof filters.priority === 'number' && filters.priority >= 0) {
       filter.priority = { eq: filters.priority };
     }
+    if (filters.hideSubIssues) {
+      filter.parent = { null: true };
+    }
 
     const q = filters.query?.trim();
     if (q) {
@@ -518,6 +521,7 @@ export function createLinearClient(
         priority: input.priority,
         query: input.query?.trim() || undefined,
         includeCompleted: Boolean(input.includeCompleted),
+        hideSubIssues: Boolean(input.hideSubIssues),
       };
 
       const filter = buildIssueFilter(activeTeam.id, appliedFilters);

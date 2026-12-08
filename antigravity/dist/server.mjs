@@ -35356,6 +35356,9 @@ function createLinearClient(apiKeyProvider = () => resolveApiKey(), endpoint = L
     if (typeof filters.priority === "number" && filters.priority >= 0) {
       filter.priority = { eq: filters.priority };
     }
+    if (filters.hideSubIssues) {
+      filter.parent = { null: true };
+    }
     const q = filters.query?.trim();
     if (q) {
       const idMatch = q.match(/^[A-Za-z]+-(\d+)$/);
@@ -35538,7 +35541,8 @@ function createLinearClient(apiKeyProvider = () => resolveApiKey(), endpoint = L
         labelId: input2.labelId || void 0,
         priority: input2.priority,
         query: input2.query?.trim() || void 0,
-        includeCompleted: Boolean(input2.includeCompleted)
+        includeCompleted: Boolean(input2.includeCompleted),
+        hideSubIssues: Boolean(input2.hideSubIssues)
       };
       const filter = buildIssueFilter(activeTeam.id, appliedFilters);
       const pageSize = Math.min(Math.max(input2.first ?? 80, 1), 100);
@@ -36463,6 +36467,7 @@ function createBoardServer(client = createLinearClient(), htmlLoader = loadAppHt
         query: external_exports.string().optional(),
         includeCompleted: external_exports.boolean().optional(),
         after: external_exports.string().optional(),
+        hideSubIssues: external_exports.boolean().optional(),
         forceRefresh: external_exports.boolean().optional()
       }),
       _meta: {
